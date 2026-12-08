@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Anotar{% endblock %}
+{% block contenido %}
+<h2>Mis anotaciones</h2>
+<p><a href="/guia">Leer la guía de anotación</a> antes de empezar. Anotación ciega: no se muestran la anotación de la otra persona ni las salidas de los modelos. Una vez enviada, la anotación queda cerrada. Las resoluciones de prueba llegan <strong>preanotadas</strong>: se verifican contra el PDF y, al enviarlas, pasan a ser el patrón.</p>
+<table class="striped"><thead><tr><th>Documento</th><th>Resolución</th><th>Clase</th><th>Estado</th><th></th></tr></thead><tbody>
+{% for d in docs %}<tr><td>{{ d.id }}</td><td>{{ d.codigo or '' }}</td><td>{{ d.clase }}</td><td>{{ mias.get(d.id) or ('preanotada' if d.id in pre else 'pendiente') }}</td>
+<td><a href="/anotar/{{ d.id }}">{{ 'Ver' if mias.get(d.id) == 'enviada' else ('Verificar' if d.modo == 'verificada' else 'Anotar') }}</a></td></tr>
+{% else %}<tr><td colspan="5">No tienes documentos asignados.</td></tr>{% endfor %}
+</tbody></table>
+<h3>Por adjudicar</h3>
+<table class="striped"><thead><tr><th>Documento</th><th>Resolución</th><th>Estado</th><th></th></tr></thead><tbody>
+{% for d, hecho in por_adjudicar %}<tr><td>{{ d.id }}</td><td>{{ d.codigo or '' }}</td><td>{{ 'adjudicado' if hecho else 'pendiente' }}</td><td><a href="/adjudicar/{{ d.id }}">Adjudicar</a></td></tr>
+{% else %}<tr><td colspan="4">Nada por adjudicar todavía.</td></tr>{% endfor %}
+</tbody></table>
+<a href="/exportar/patron.zip">Descargar el patrón de referencia (ZIP de JSON)</a>
+{% endblock %}

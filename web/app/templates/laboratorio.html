@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block titulo %}Laboratorio{% endblock %}
+{% block contenido %}
+<hgroup><h2>Laboratorio</h2>
+<p>Se ajusta dentro del protocolo aprobado: <strong>la instrucción</strong> (una sola, idéntica para todos los modelos), <strong>el modo</strong> (E2 libre / E3 esquema) y <strong>la selección de modelos</strong>. No se entrena ni se ajusta ningún modelo, y la instrucción no lleva ejemplos.</p></hgroup>
+
+<h4>1. Muestra</h4>
+{% if not muestra %}
+<p>Documentos de carreras disponibles por estrato:
+{% for e in estratos %}<strong>{{ e }}</strong> {{ disponibles[e] }}{{ ' · ' if not loop.last }}{% endfor %}.
+Cuota de prueba: 100 por estrato, más 10 por estrato para calibración.</p>
+{% if 'admin' in usuario.grupos %}
+<form method="post" action="/laboratorio/muestra" class="grid"><label>Semilla <input type="number" name="semilla" value="42"></label>
+<button type="submit" onclick="return confirm('La muestra se genera una sola vez. ¿Continuar?')">Generar muestra estratificada</button></form>
+{% endif %}
+<small>El estrato de los escaneados (legible / degradado) es provisional hasta calibrar el criterio con κ ≥ 0,80 (Cap. 3).</small>
+{% else %}
+<table class="striped"><thead><tr><th>Partición</th>{% for e in estratos %}<th>{{ e }}</th>{% endfor %}<th>Total</th><th>Adjudicados</th></tr></thead><tbody>
+{% for p in ('calibracion', 'prueba') %}<tr><td>{{ p }}{% if p == 'prueba' %} 🔒{% endif %}</td>{% for e in estratos %}<td>{{ muestra[(p, e)] }}</td>{% endfor %}
+<td>{{ muestra[(p, estratos[0])] + muestra[(p, estratos[1])] + muestra[(p, estratos[2])] }}</td><td>{{ adjudicados[p] }}</td></tr>{% endfor %}
+</tbody></table>
+<small>Calibración: guía de anotación y desarrollo de la instrucción; aquí se experimenta. Prueba: solo con un protocolo congelado, una vez.</small>
+
+<h5>Anotación de la prueba por lotes — cuota: {{ cuota }} artículos adjudicados por estrato</h5>
+<p><small>Cada resolución aprueba en promedio unas 3,4 carreras. Los documentos de prueba se anotan en un orden aleatorio fijado de antemano y cada estrato se cierra al llegar a {{ cuota }} artículos: 300 en total, como el protocolo aprobado. Calibración asignada: {{ calibracion_asignada }}/30 (se asigna en Corpus → Administrar).</small></p>
+<table class="striped"><thead><tr><th>Estrato</th><th>Documentos sorteados</th><th>Asignados</th><th>Adjudicados</th><th>Artículos en el corte</th><th></th></tr></thead><tbody>
+{% for e, p in progreso.items() %}<tr><td>{{ e }}</td><td>{{ p.documentos }}</td><td>{{ p.asignados }}</td><td>{{ p.adjudicados }}</td>
+<td><progress value="{{ p.articulos }}" max="{{ cuota }}"></progress> {{ p.articulos }}/{{ cuota }} <small>({{ p.en_corte }} documentos)</small></td>
+<td>{% if p.completo %}✓ completo{% elif p.bloqueante %}<small>falta adjudicar <a href="/corpus/{{ p.bloqueante }}">{{ p.bloqueante }}</a> para seguir contando</small>{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+<p><small>Se cuentan los documentos adjudicados en el orden sorteado, sin saltos: si uno queda sin adjudicar, la cuenta se detiene ahí. Así la muestra analizada es exactamente el comienzo del orden fijado de antemano.</small></p>
+{% if 'admin' in usuario.grupos %}
+<form method="post" action="/laboratorio/lote" class="grid"><label>Documentos por estrato <input type="number" name="por_estrato" value="10" min="1" max="50"></label>
+<button type="submit" class="secondary">Asignar el siguiente lote de prueba (verificación asistida)</button></form>
+<p><small>Verificación asistida: cada documento se asigna a una sola persona, que parte de la preanotación, la verifica contra el PDF y la envía; su anotación pasa a ser el patrón. Es una desviación del protocolo de doble anotación, declarada en el Capítulo 3.</small></p>
+{% endif %}
+{% endif %}
+
+<h4>2. Instrucción</h4>
+<table class="striped"><thead><tr><th>Versión</th><th>Fecha</th><th>Autor</th><th>Nota</th><th>Huella</th><th></th></tr></thead><tbody>
+{% for i in instrucciones|reverse %}<tr><td>v{{ i.version }}</td><td>{{ i.creado[:16] }}</td><td>{{ i.autor }}</td><td>{{ i.nota }}</td><td><code>{{ i.sha256 }}</code></td><td><a href="/laboratorio/instrucciones/{{ i.version }}">Ver</a></td></tr>{% endfor %}
+</tbody></table>
+{% if instruccion_congelada %}<p><small>🔒 La instrucción quedó congelada al adjudicarse el primer documento de prueba: desde ese momento el equipo conoce el patrón de prueba.</small></p>
+{% elif 'anotador' in usuario.grupos or 'admin' in usuario.grupos %}
+<details><summary>Nueva versión a partir de la última</summary>
+<form method="post" action="/laboratorio/instrucciones">
+  <textarea name="texto" rows="16" required>{{ instrucciones[-1].texto }}</textarea>
+  <label>Qué cambia y por qué (queda en el registro) <input name="nota" required placeholder="p. ej. regla para celdas de tabla partidas en varias líneas"></label>
+  <button type="submit">Guardar como nueva versión</button>
+</form></details>
+{% endif %}
+
+{% if 'admin' in usuario.grupos %}
+<h4>3. Corrida sobre calibración</h4>
+<form method="post" action="/experimentos">
+  <div class="grid">
+    <label>Nombre <input name="nombre" placeholder="p. ej. v3 · tablas partidas"></label>
+    <label>Instrucción <select name="instruccion">{% for i in instrucciones|reverse %}<option value="{{ i.version }}">v{{ i.version }} · {{ i.nota[:50] }}</option>{% endfor %}</select></label>
+    <label>Conjunto <select name="conjunto"><option value="calibracion">Calibración (con patrón: métricas)</option><option value="fuera_de_muestra">Corpus fuera de la muestra (para «Mi institución»; ~3.000 documentos)</option></select></label>
+  </div>
+  <label><input type="checkbox" name="confirmar_costo" value="si"> Confirmo el costo si la estimación supera USD 5</label>
+  <fieldset class="grid-configs">{% for c in configs %}<label><input type="checkbox" name="configs" value="{{ c }}" {% if c in ('E1', 'E3:qwen3-32b') %}checked{% endif %}> {{ describir(c) }}{% if ':' in c and MODELOS[c.split(':')[1]].abierto %} <small>(abierto)</small>{% endif %}</label>{% endfor %}</fieldset>
+  <button type="submit">Lanzar corrida</button>
+</form>
+
+<h4>4. Congelar un protocolo y evaluar sobre la prueba 🔒</h4>
+<p><small>Fija la versión de la instrucción, las configuraciones y el identificador exacto de cada modelo. La corrida sobre los 300 artículos de prueba es la cifra del Cap. 4. Cada protocolo se evalúa una sola vez, y todos los protocolos evaluados quedan registrados para reportarlos.</small></p>
+<form method="post" action="/laboratorio/congelar">
+  <div class="grid">
+    <label>Instrucción <select name="instruccion">{% for i in instrucciones|reverse %}<option value="{{ i.version }}">v{{ i.version }} · {{ i.nota[:50] }}</option>{% endfor %}</select></label>
+    <label>Nota <input name="nota" placeholder="por qué este protocolo"></label>
+    <label>Escribe CONGELAR <input name="confirmacion" autocomplete="off"></label>
+  </div>
+  <fieldset class="grid-configs">{% for c in configs %}<label><input type="checkbox" name="configs" value="{{ c }}"> {{ describir(c) }}</label>{% endfor %}</fieldset>
+  <button type="submit" class="contrast">Congelar y evaluar sobre la prueba</button>
+</form>
+{% endif %}
+
+<h4>Protocolos congelados</h4>
+<table class="striped"><thead><tr><th>Fecha</th><th>Protocolo</th><th>Instrucción</th><th>Configuraciones</th><th>Código</th><th>Nota</th></tr></thead><tbody>
+{% for p in protocolos %}<tr><td>{{ p.creado[:16] }}</td><td><code>{{ p.id }}</code></td><td>v{{ p.instruccion }}</td><td><small>{{ p.configs }}</small></td><td><code>{{ p.version_codigo }}</code></td><td>{{ p.nota }}</td></tr>
+{% else %}<tr><td colspan="6">Ninguno todavía.</td></tr>{% endfor %}
+</tbody></table>
+
+<h4>Corridas</h4>
+<table class="striped"><thead><tr><th>Fecha</th><th>Nombre</th><th>Conjunto</th><th>Instrucción</th><th>Configuraciones</th><th>Progreso</th><th></th></tr></thead><tbody>
+{% for e in exps %}<tr><td>{{ e.creado[:16] }}</td><td>{{ e.nombre }}</td><td>{{ e.conjunto }}{% if e.conjunto == 'prueba' %} 🔒{% endif %}</td><td>{{ 'v' ~ e.instruccion if e.instruccion else '—' }}</td><td>{{ e.configs|length }}</td>
+<td><progress value="{{ e.hechos }}" max="{{ e.total }}"></progress> {{ e.hechos }}/{{ e.total }}</td><td><a href="/experimentos/{{ e.id }}">Ver</a></td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

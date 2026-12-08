@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Oferta{% endblock %}
+{% block contenido %}
+<h2>Oferta académica aprobada</h2>
+<form method="get" class="grid"><select name="fuente" onchange="this.form.submit()">
+{% for v, n in fuentes %}<option value="{{ v }}" {% if v == fuente %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></form>
+<p class="origen {{ '' if verificado else 'auto' }}">{{ 'Verificado por el equipo de investigación (patrón adjudicado).' if verificado else 'Extracción automática, sin revisión humana: puede contener errores.' }}</p>
+<input type="search" id="filtro" placeholder="Filtrar por institución, carrera, modalidad, campo…">
+<p><small><span id="n-filas">{{ filas|length }}</span> carreras</small></p>
+<table class="striped" id="tabla-oferta"><thead><tr><th>Institución</th><th>Carrera</th><th>Título</th><th>Nivel</th><th>Modalidad</th><th>Lugar</th><th>Campo amplio</th><th>Trámite</th><th>Resolución</th><th>Fecha</th></tr></thead><tbody>
+{% for f in filas %}<tr><td>{{ f.institucion or '' }}</td><td>{{ f.carrera or '' }}</td><td>{{ f.titulo or '' }}</td><td>{{ f.nivel or '' }}</td><td>{{ f.modalidad or '' }}</td><td>{{ f.lugar or '' }}</td><td>{{ f.campo_amplio or '' }}</td><td>{{ f.tipo_tramite or '' }}</td><td><a href="/corpus/{{ f.doc }}">{{ f.resolucion or f.doc }}</a></td><td>{{ f.fecha or '' }}</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}
+{% block scripts %}<script src="/static/filtro.js"></script>{% endblock %}

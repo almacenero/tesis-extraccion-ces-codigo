@@ -1,0 +1,45 @@
+{
+  "codigo_resolucion": "RPC-SO-02 -No.03O-202O",
+  "fecha": "2020-01-15",
+  "carreras": [
+    {
+      "articulo": "Artículo 1",
+      "tipo_tramite": "creacion",
+      "institucion": "Universidad Tecnológica Indoamérica",
+      "carrera": "Enfermería",
+      "titulo": null,
+      "nivel": "tercer nivel de grado",
+      "tipo_formacion": null,
+      "campo_amplio": "salud",
+      "campo_especifico": null,
+      "campo_detallado": null,
+      "modalidad": null,
+      "lugar": "Sede Matriz; Sede Quito",
+      "codigo_carrera": null,
+      "itinerarios": null,
+      "tabla_resumen": {
+        "institucion": "Universidad Tecnológica Indoamérica",
+        "carrera": "Enfermería",
+        "titulo": null,
+        "nivel": null,
+        "modalidad": null,
+        "lugar": "Sede Matriz; Sede Quito"
+      }
+    }
+  ],
+  "_meta": {
+    "enfoque": "E3",
+    "documento": "ces_resoluciones_0012_02",
+    "proveedor": "claude",
+    "modelo": "haiku",
+    "caracteres_entrada": 7764,
+    "fecha_ejecucion": "2026-10-24T01:54:51+00:00",
+    "error": null,
+    "latencia_s": 14.73,
+    "latencia_api_ms": 13613,
+    "modelo_exacto": "claude-haiku-5-5",
+    "tokens_entrada": 6278,
+    "tokens_salida": 3142,
+    "costo_lista_usd": 0.0024674899999999997
+  }
+}

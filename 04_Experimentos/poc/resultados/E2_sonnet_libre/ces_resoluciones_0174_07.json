@@ -1,0 +1,38 @@
+{
+  "codigo_resolucion": "RPC-SO-01-No.006-2023",
+  "fecha": "2023-01-05",
+  "carreras": [
+    {
+      "articulo": "Artículo Único",
+      "tipo_tramite": "ajuste_sustantivo",
+      "institucion": "Instituto Superior Tecnológico Liceo Cristiano",
+      "carrera": "Tecnología Superior en Desarrollo de Software",
+      "titulo": null,
+      "nivel": null,
+      "tipo_formacion": null,
+      "campo_amplio": null,
+      "campo_especifico": null,
+      "campo_detallado": null,
+      "modalidad": null,
+      "lugar": null,
+      "codigo_carrera": null,
+      "itinerarios": null,
+      "tabla_resumen": null
+    }
+  ],
+  "_meta": {
+    "enfoque": "E2",
+    "documento": "ces_resoluciones_0174_07",
+    "proveedor": "claude",
+    "modelo": "sonnet",
+    "caracteres_entrada": 7766,
+    "fecha_ejecucion": "2026-10-24T01:52:34+00:00",
+    "error": null,
+    "latencia_s": 3.5,
+    "latencia_api_ms": 2001,
+    "modelo_exacto": "claude-sonnet-5-5",
+    "tokens_entrada": 5852,
+    "tokens_salida": 235,
+    "costo_lista_usd": 0.025754
+  }
+}

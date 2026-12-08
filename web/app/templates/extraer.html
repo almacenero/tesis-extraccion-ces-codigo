@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titulo %}Extraer{% endblock %}
+{% block contenido %}
+<h2>Extraer y verificar</h2>
+<form method="post" action="/extraer" id="f-extraer">
+  <div class="grid">
+    <label>Documento del corpus
+      <select name="doc" id="sel-doc">
+        <option value="">— o sube un PDF abajo —</option>
+        {% for d in docs %}<option value="{{ d.id }}" {% if d.id == doc_sel %}selected{% endif %}>{{ d.codigo or d.id }} · {{ d.clase }}{% if d.particion == 'calibracion' %} · ⚠ calibración{% endif %}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Configuración
+      <select name="config" required>
+        {% for c in configs %}<option value="{{ c }}" {% if c == 'E3:claude-sonnet-4-6' %}selected{% endif %}>{{ describir(c) }}</option>{% endfor %}
+      </select>
+    </label>
+  </div>
+  <label>PDF propio <input type="file" id="pdf" accept="application/pdf"></label>
+  <p><small>Solo resoluciones del CES que aprueban carreras: el esquema no está hecho para otros documentos. Los documentos de la partición de prueba no aparecen en la lista. Si eliges uno de calibración (⚠), no lo mires si te toca anotarlo.</small></p>
+  <input type="hidden" name="clave" id="clave"><input type="hidden" name="nombre" id="nombre">
+  <button type="submit" id="btn-extraer">Extraer</button>
+  <small id="estado-subida"></small>
+</form>
+{% if a_ciegas %}<p><small>Tienes anotaciones pendientes: no se listan extracciones ni documentos de la muestra hasta que las envíes, para no sesgar tu anotación.</small></p>
+{% else %}<h4>Extracciones recientes</h4>
+<table class="striped"><thead><tr><th>Fecha</th><th>Documento</th><th>Configuración</th><th></th></tr></thead><tbody>
+{% for e in recientes %}<tr><td>{{ e.creado[:16] }}</td><td>{{ e.origen }}</td><td>{{ describir(e.config) }}</td><td><a href="/extraccion/{{ e.id }}">Ver</a></td></tr>{% endfor %}
+</tbody></table>{% endif %}
+{% endblock %}
+{% block scripts %}<script src="/static/extraer.js"></script>{% endblock %}

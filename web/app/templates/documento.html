@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block contenido %}
+<hgroup><h2>{{ d.codigo or d.id }}</h2><p>{{ d.fecha }} · {{ d.clase }} · {{ d.paginas }} páginas · <a href="{{ pdf }}" target="_blank">PDF original</a>{% if d.particion not in ('prueba', 'control') %} · <a href="/extraer?doc={{ d.id }}">Extraer</a>{% else %} · 🔒 partición de prueba{% endif %}</p></hgroup>
+<p><small>{{ d.descripcion or '' }}</small></p>
+<pre class="panel-texto">{{ texto|safe }}</pre>
+{% endblock %}

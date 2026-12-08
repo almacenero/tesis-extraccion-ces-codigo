@@ -1,0 +1,29 @@
+{
+  "codigo_resolucion": "RPC-SO-18-No.206-2075",
+  "fecha": "2015-09-23",
+  "carreras": [
+    {
+      "articulo": "Artículo 1",
+      "tipo_tramite": "rediseno",
+      "institucion": null,
+      "carrera": null,
+      "titulo": null,
+      "nivel": null,
+      "tipo_formacion": "Ingenierlas, Arquitectura y",
+      "campo_amplio": "Ingeniería, Industria y",
+      "campo_especifico": "lngenierla y profesiones afines",
+      "campo_detallado": "Tecnologla de Protección del",
+      "modalidad": null,
+      "lugar": "Puyo, Sede Matriz",
+      "codigo_carrera": null,
+      "itinerarios": null,
+      "tabla_resumen": null
+    }
+  ],
+  "_meta": {
+    "enfoque": "E1",
+    "documento": "ces_resoluciones_0090_08",
+    "latencia_s": 0.0012,
+    "costo_usd": 0.0
+  }
+}

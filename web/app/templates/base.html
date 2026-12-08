@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Extracción CES{% endblock %} · TFM</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.0.6/css/pico.min.css">
+  <link rel="stylesheet" href="/static/app.css?v=20261205a">
+</head>
+<body>
+<header class="container-fluid barra">
+  <nav>
+    <ul><li><a href="/" class="marca"><strong>Extracción CES</strong></a></li></ul>
+    {% if usuario %}
+    <ul>
+      <li><a href="/extraer">Extraer</a></li>
+      <li><a href="/corpus">Corpus</a></li>
+      {% if 'anotador' in usuario.grupos or 'admin' in usuario.grupos %}<li><a href="/anotar">Anotar</a></li>{% endif %}
+      <li><a href="/acuerdo">Acuerdo</a></li>
+      <li><a href="/laboratorio">Laboratorio</a></li>
+      <li><a href="/institucion">Mi institución</a></li>
+      <li><a href="/oferta">Oferta</a></li>
+      {% if "admin" in usuario.grupos %}<li><a href="/recoleccion">Recolección</a></li>{% endif %}
+      <li><small>{{ usuario.nombre }}</small> · <a href="/logout"><small>Salir</small></a></li>
+    </ul>
+    {% endif %}
+  </nav>
+</header>
+<main class="container-fluid">
+  {% block contenido %}{% endblock %}
+</main>
+<footer class="container-fluid"><small>TFM · Maestría en IA Aplicada · UIDE — prototipo de investigación, no es un sistema oficial del CES.</small></footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

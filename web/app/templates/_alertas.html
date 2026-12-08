@@ -1,0 +1,8 @@
+{# Alertas R1-R3 de una carrera, en lenguaje de consulta. Uso: {% include "_alertas.html" %} con `al`. #}
+<div class="alertas">
+{% for a in al %}<span class="regla {{ a.estado }}">{{ a.regla }} · {{ NOMBRES_REGLAS[a.regla] }}: {{ NOMBRES_ESTADOS.get(a.estado, a.estado) }}</span>{% endfor %}
+{% for a in al if a.estado == 'alerta' %}
+  {% if a.discrepancias %}{% for x in a.discrepancias %}<div><small>⚠ {{ x.campo }}: el texto dice «{{ x.prosa }}» y la tabla resumen «{{ x.tabla }}»</small></div>{% endfor %}
+  {% elif a.detalle %}<div><small>⚠ {{ NOMBRES_REGLAS[a.regla] }}: {{ a.detalle }}</small></div>{% endif %}
+{% endfor %}
+</div>

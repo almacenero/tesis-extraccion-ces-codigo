@@ -1,0 +1,52 @@
+# ─── Datos: nunca en git ────────────────────────────────────────────────────
+# Los PDFs y el texto extraído se regeneran desde el manifiesto (ver 03_Datos/README.md).
+03_Datos/crudos/**
+03_Datos/texto/**
+03_Datos/anonimizados/**
+!03_Datos/**/.gitkeep
+
+# Sí se versionan: manifiesto (checksums) y gold standard. Se declaran explícitamente
+# más abajo con reglas de negación para que no los arrastre nada.
+
+# ─── Material pesado de la universidad ──────────────────────────────────────
+*.mp4
+*.mov
+*.avi
+*.wav
+*.m4a
+
+# ─── Entornos y artefactos ──────────────────────────────────────────────────
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+
+# ─── Modelos y pesos ────────────────────────────────────────────────────────
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.ckpt
+modelos/
+04_Experimentos/**/checkpoints/
+04_Experimentos/**/wandb/
+
+# ─── Secretos ───────────────────────────────────────────────────────────────
+.env
+.env.*
+*.key
+credenciales*.json
+
+# ─── Sistema y ofimática ────────────────────────────────────────────────────
+.DS_Store
+~$*
+*.tmp
+
+# ─── Excepciones: esto SÍ se versiona ───────────────────────────────────────
+!03_Datos/manifiesto/
+!03_Datos/manifiesto/**
+!03_Datos/anotados/
+!03_Datos/anotados/**

@@ -1,0 +1,33 @@
+{
+ "codigo_resolucion": "RPC-SO-25-No.428-2016",
+ "fecha": "2016-06-29",
+ "carreras": [
+  {
+   "articulo": "1",
+   "tipo_tramite": "rediseno",
+   "institucion": "Pontificia Universidad Católica del Ecuador",
+   "carrera": "Carrera de Educación Inicial",
+   "titulo": "Licenciado/a en Educación Inicial",
+   "nivel": "Tercer Nivel",
+   "tipo_formacion": "Licenciaturas",
+   "campo_amplio": "Educación",
+   "campo_especifico": "Educación",
+   "campo_detallado": "Formación para docentes de Educación Preprimaria",
+   "modalidad": "Presencial y Semipresencial",
+   "lugar": "Sede Matriz, Quito",
+   "codigo_carrera": "01231",
+   "itinerarios": [
+    "Inclusión Educativa",
+    "Educación Artística"
+   ],
+   "tabla_resumen": {
+    "institucion": "Pontificia Universidad Católica del Ecuador",
+    "carrera": "Carrera de Educación Inicial",
+    "titulo": "Licenciado/a en Educación Inicial",
+    "nivel": "Tercer Nivel",
+    "modalidad": "Presencial y Semipresencial",
+    "lugar": "Sede Matriz, Quito"
+   }
+  }
+ ]
+}

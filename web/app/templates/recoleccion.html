@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block titulo %}Recolección{% endblock %}
+{% block contenido %}
+<hgroup><h2>Recolección de la Gaceta Oficial del CES</h2>
+<p>{{ total }} resoluciones inventariadas · {{ '%.2f'|format(bytes_descargados / 1e9) }} GB descargados a S3. Recarga para ver el avance.</p></hgroup>
+<article class="{{ 'alerta-caja' if control.activa is false }}">
+  <strong>Recolección {{ 'activa' if control.activa is not false else 'en pausa' }}</strong>
+  {% if control.motivo %} · <small>{{ control.motivo }} ({{ (control.cambio or '')[:16] }} UTC)</small>{% endif %}
+  · Gaceta: {% if not comprobada %}<a href="?comprobar=1">comprobar si responde</a>{% elif gaceta is none %}<strong>no responde</strong>{% else %}responde en {{ gaceta }} s{% endif %}
+  {% if 'admin' in usuario.grupos %}
+  <form method="post" action="/recoleccion/control" style="display:inline">
+    {% if control.activa is false %}<button name="accion" value="reanudar" class="outline" {% if comprobada and gaceta is none %}disabled title="La Gaceta no responde"{% endif %}>Reanudar</button>
+    {% else %}<button name="accion" value="pausar" class="outline secondary">Pausar</button>{% endif %}
+  </form>{% endif %}
+  <br><small>Se pausa sola tras 3 fallos de red seguidos. La cola conserva las descargas pendientes.</small>
+</article>
+<div class="grid">
+<article><header>1. Inventario (solo metadatos)</header>
+<form method="post" action="/recoleccion/inventario">
+  <label>Tipo documental <select name="tipo"><option value="resoluciones">resoluciones</option><option value="todos">todos</option></select></label>
+  <label>Texto de búsqueda <input name="consulta" placeholder="vacío = todas"></label>
+  <button type="submit">Inventariar</button>
+</form><small>Recorre todas las páginas de resultados sin bajar PDF (~20 min para las resoluciones). Repetirlo solo añade las nuevas.</small></article>
+<article><header>2. Descarga a S3</header>
+<form method="post" action="/recoleccion/descargar">
+  <label>Categoría <select name="categoria">{% for c in categorias %}<option value="{{ c }}" {% if c == 'carrera' %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+  <div class="grid"><label>Límite (0 = todas) <input type="number" name="limite" value="0" min="0"></label>
+  <label>Semilla <input type="number" name="semilla" value="42"></label></div>
+  <label><input type="checkbox" name="reintentar" value="1"> Reintentar las que fallaron</label>
+  <button type="submit">Descargar</button>
+</form><small>Máximo 2 descargas simultáneas con pausas de 2 s: el servidor es público. Cada documento descargado aparece en Corpus con su clase de calidad.</small></article>
+</div>
+<h4>Marco muestral por categoría</h4>
+<table class="striped"><thead><tr><th>Categoría</th><th>Listadas</th><th>Descargadas</th><th>Con error</th><th>No disponibles</th><th>Total</th></tr></thead><tbody>
+{% for c in categorias %}<tr><td>{{ c }}</td><td>{{ por_cat_estado[(c,'listado')] }}</td><td>{{ por_cat_estado[(c,'descargado')] }}</td><td>{{ por_cat_estado[(c,'error')] }}</td><td>{{ por_cat_estado[(c,'no_disponible')] }}</td>
+<td>{{ por_cat_estado[(c,'listado')] + por_cat_estado[(c,'descargado')] + por_cat_estado[(c,'error')] + por_cat_estado[(c,'no_disponible')] }}</td></tr>{% endfor %}
+</tbody></table>
+<small>Criterio (en <code>web/app/recolector.py</code>), aplicado a la descripción en este orden: «no aprobar» → no_aprobacion;
+«aprobar/autorizar» + cierre, cambio de estado, suspensión → cierre_o_estado; «aprobar/autorizar» + reforma, reglamento, norma → normativa;
+«aprobar/autorizar» + creación, rediseño, ajuste curricular o proyecto + «carrera» → <strong>carrera (marco muestral)</strong>;
+«aprobar/autorizar» + «programa» → programa; el resto → otra. Se descargan carrera, cierre_o_estado, programa y no_aprobacion;
+normativa y otra no tienen datos curriculares que extraer y quedan solo en el inventario.</small>
+<details><summary>Por año</summary>
+<table class="striped"><thead><tr><th>Año</th>{% for c in categorias %}<th>{{ c }}</th>{% endfor %}</tr></thead><tbody>
+{% for a in anios %}<tr><td>{{ a }}</td>{% for c in categorias %}<td>{{ por_anio[(a, c)] }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></details>
+{% if errores %}<h4>Errores recientes</h4><ul>{% for e in errores %}<li><small>{{ e.codigo or e.titulo }} — {{ e.error }}</small></li>{% endfor %}</ul>{% endif %}
+{% endblock %}

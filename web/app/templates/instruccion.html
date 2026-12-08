@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}Instrucción v{{ instr.version }}{% endblock %}
+{% block contenido %}
+<hgroup><h2>Instrucción v{{ instr.version }}</h2><p>{{ instr.creado[:16] }} · {{ instr.autor }} · huella <code>{{ instr.sha256 }}</code> · <a href="/laboratorio">Volver al laboratorio</a></p></hgroup>
+<p><strong>Nota:</strong> {{ instr.nota }}</p>
+{% if diff %}<h5>Cambios respecto de v{{ instr.version - 1 }}</h5><pre class="diff">{% for l in diff.splitlines() %}<span class="{{ 'mas' if l.startswith('+') and not l.startswith('+++') else 'menos' if l.startswith('-') and not l.startswith('---') else '' }}">{{ l }}</span>
+{% endfor %}</pre>{% endif %}
+<h5>Texto completo</h5><pre>{{ instr.texto }}</pre>
+<small>A esta instrucción se le agrega el esquema JSON en el modo E2; en E3 el esquema restringe la salida. El texto es el mismo para todos los modelos.</small>
+{% endblock %}

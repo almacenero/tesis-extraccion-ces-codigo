@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block titulo %}{{ q or 'Mi institución' }}{% endblock %}
+{% block contenido %}
+<hgroup><h2>Mi institución</h2>
+<p>Todas las resoluciones del CES sobre las carreras y programas de una institución, a partir de la Gaceta Oficial. Si la resolución ya fue procesada, se muestran sus datos y las verificaciones R1–R3.</p></hgroup>
+<form method="get" class="grid">
+  <input list="instituciones" name="q" value="{{ q }}" placeholder="Escribe una universidad o instituto…" required>
+  <datalist id="instituciones">{% for nombre, n in indice %}<option value="{{ nombre }}">{{ n }} resoluciones</option>{% endfor %}</datalist>
+  <select name="fuente">{% for v, n in fuentes %}<option value="{{ v }}" {% if v == fuente %}selected{% endif %}>Datos: {{ n }}</option>{% endfor %}</select>
+  <button type="submit">Consultar</button>
+</form>
+{% if not q %}
+<h5>Instituciones con más resoluciones</h5>
+<div class="chips">{% for nombre, n in indice[:40] %}<a href="/institucion?q={{ nombre|urlencode }}" class="chip">{{ nombre }} <small>{{ n }}</small></a>{% endfor %}</div>
+<p><small>{{ indice|length }} instituciones encontradas en el inventario.</small></p>
+{% else %}
+<div class="grid resumen">
+  <article><p class="cifra">{{ filas|length }}</p><small>resoluciones</small></article>
+  <article><p class="cifra">{{ resumen['creación'] }}</p><small>creaciones</small></article>
+  <article><p class="cifra">{{ resumen['rediseño'] + resumen['ajuste sustantivo'] }}</p><small>rediseños y ajustes</small></article>
+  <article><p class="cifra">{{ resumen['cierre'] }}</p><small>cierres o cambios de estado</small></article>
+  <article><p class="cifra">{{ resumen['otro'] + resumen['no aprobación'] }}</p><small>otros trámites o no aprobaciones</small></article>
+  <article><p class="cifra">{{ resumen['procesadas'] }}</p><small>{{ 'verificadas por el equipo' if verificado else 'con extracción automática' }}</small></article>
+  <article class="{{ 'alerta-caja' if resumen['con_alertas'] }}"><p class="cifra">{{ resumen['con_alertas'] }}</p><small>carreras con posibles inconsistencias para revisar</small></article>
+</div>
+<p class="origen"><strong>De dónde viene cada dato:</strong> el listado, el tipo de trámite y la frase destacada salen del <em>inventario de la Gaceta Oficial del CES</em> (reglas automáticas sobre la descripción publicada). {% if verificado %}Título, nivel, modalidad y sede vienen del <em>patrón verificado por el equipo de investigación</em>.{% else %}Título, nivel, modalidad y sede vienen de una <strong>extracción automática sin revisión humana</strong>.{% endif %}</p>
+{% if not resumen['procesadas'] %}<article><small>{{ 'Aún no hay resoluciones verificadas por el equipo para esta institución: se muestran solo los datos del inventario de la Gaceta.' if verificado else 'Ninguna resolución de esta institución pasó por la extracción elegida.' }}</small></article>{% endif %}
+<p class="nota-apoyo"><small>Las verificaciones son señales automáticas de apoyo: no sustituyen la revisión de la resolución original ni constituyen un pronunciamiento del CES.</small></p>
+{% if not filas %}<article>No hay resoluciones de carreras o programas para «{{ q }}». Prueba con una parte del nombre.</article>{% endif %}
+{% for f in filas %}{% set c = f.cat %}
+<article class="resolucion">
+  <header><span class="etiqueta t-{{ f.tramite|replace(' ', '-')|replace('ñ','n')|replace('ó','o')|replace('é','e') }}">{{ f.tramite }}</span>
+    <strong>{{ c.codigo or c.titulo }}</strong> · {{ c.fecha }}
+    {% if f.multiple %}<small> · resolución compartida con otras instituciones</small>{% endif %}
+    {% if c.doc_id %} · <a href="/corpus/{{ c.doc_id }}">ver resolución y PDF oficial</a>{% endif %}</header>
+  {% if f.fragmento %}<p><strong>{{ f.fragmento }}</strong></p>
+  <details><summary><small>Descripción completa de la resolución</small></summary><p><small>{{ c.descripcion }}</small></p></details>
+  {% else %}<p><small>{{ c.descripcion }}</small></p>{% endif %}
+  {% for k in f.carreras %}
+  <table class="registro"><tbody>
+    <tr><th>Carrera</th><td><strong>{{ k.carrera or '∅' }}</strong></td><th>Título</th><td>{{ k.titulo or '∅' }}</td></tr>
+    <tr><th>Nivel</th><td>{{ k.nivel or '∅' }}</td><th>Modalidad</th><td>{{ k.modalidad or '∅' }}</td></tr>
+    <tr><th>Lugar</th><td>{{ k.lugar or '∅' }}</td><th>Campo amplio</th><td>{{ k.campo_amplio or '∅' }}</td></tr>
+  </tbody></table>
+  {% set al = k.alertas %}{% include "_alertas.html" %}
+  {% endfor %}
+</article>
+{% endfor %}
+<footer><small>Fuente: Gaceta Oficial del CES, inventario del 24-oct-2026. Prototipo de investigación del TFM; no es un sistema oficial.</small></footer>
+{% endif %}
+{% endblock %}

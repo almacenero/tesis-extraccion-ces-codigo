@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Adjudicar' if modo == 'adjudicar' else 'Anotar' }} {{ d.id }}{% endblock %}
+{% block contenido %}
+<hgroup><h2>{{ 'Adjudicar' if modo == 'adjudicar' else 'Anotar' }} · {{ d.codigo or d.id }}</h2>
+<p>Estado: <strong id="estado">{{ estado }}</strong>{% if modo == 'adjudicar' %} · anotadores: {{ anotadores|join(' y ') }} · los campos en desacuerdo muestran las dos versiones{% endif %}</p></hgroup>
+{% if verificacion %}<p class="aviso-verificacion"><strong>Preanotada por el asistente{% if verificacion.control %} · resolución de control: revisa todos los campos{% endif %}.</strong> Abre el <a href="{{ pdf }}" target="_blank" rel="noopener">PDF</a> en otra ventana. Los campos resaltados hay que comprobarlos en el PDF y en el texto: pulsa ✓ si el valor está bien, corrígelo con ⇐ o márcalo con ∅. Al enviar, tu anotación pasa a ser el patrón de esta resolución.</p>{% elif pdf %}<p><a href="{{ pdf }}" target="_blank" rel="noopener">Abrir el PDF</a></p>{% endif %}
+<p><small><a href="/guia" target="_blank">Guía de anotación</a> · Selecciona texto a la izquierda y pulsa ⇐ (o Alt+C) junto a un campo para copiarlo. ∅ (o Alt+0) confirma que el dato no consta. Los campos en amarillo están pendientes de revisar. Copia los valores tal como aparecen, incluidos los errores del reconocimiento óptico (decisión D1). Se guarda solo cada minuto.</small></p>
+<details class="guia-rapida"><summary><small>Decisiones de la guía (D1–D4)</small></summary><small>D1: OCR alterado → literal. D2: «con nivel equivalente a…» → va en Nivel. D3: campos con código → con el código. D4: varios códigos de carrera → el de la tabla resumen. D5: calidad del texto → «degradado» si el reconocimiento óptico altera algún valor de los campos críticos o las fórmulas del CES; «legible» si se leen bien aunque haya errores en otras partes.</small></details>
+<div class="dos-columnas">
+  <section class="panel-texto"><pre id="texto">{{ texto|safe }}</pre></section>
+  <section id="editor"></section>
+</div>
+<script type="application/json" id="datos-registro">{{ registro|tojson }}</script>
+<script type="application/json" id="datos-alternativas">{{ alternativas|tojson }}</script>
+<script type="application/json" id="datos-config">{{ {"destino": destino, "modo": modo, "estado": estado, "campos": CAMPOS, "tabla": CAMPOS_TABLA, "tramites": TIPOS_TRAMITE, "criticos": CAMPOS_CRITICOS, "revisados": revisados, "calidad": calidad, "calidades": calidades, "descartadas": descartadas|default([]), "verificacion": verificacion|default(none)}|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="/static/editor.js?v=20261205a"></script>{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Errores · {{ describir(config) }}{% endblock %}
+{% block contenido %}
+<hgroup><h2>Análisis de errores</h2><p>{{ exp.nombre }} · {{ describir(config) }} · instrucción v{{ exp.instruccion }} · <a href="/experimentos/{{ exp.id }}">volver</a></p></hgroup>
+<p>{{ total }} discrepancias{% if campo %} en <strong>{{ campo }}</strong>{% endif %}:
+{% for t, n in tipos.items() %}<span class="regla {{ 'alerta' if t == 'alucinacion' else 'no_aplica' }}">{{ {'fn': 'omitido', 'error': 'valor distinto', 'alucinacion': 'alucinación'}[t] }} {{ n }}</span>{% endfor %}</p>
+<p><small>Por campo: {% for c, n in por_campo.most_common() %}<a href="?config={{ config|urlencode }}&campo={{ c }}">{{ c }} ({{ n }})</a>{{ ' · ' if not loop.last }}{% endfor %}{% if campo %} · <a href="?config={{ config|urlencode }}">todos</a>{% endif %}</small></p>
+<table class="striped"><thead><tr><th>Documento</th><th>Carrera</th><th>Campo</th><th>Tipo</th><th>Correcto (patrón)</th><th>Extraído</th></tr></thead><tbody>
+{% for e in errores %}<tr><td><a href="/corpus/{{ e.doc }}">{{ e.doc }}</a></td><td>{{ e.carrera }}</td><td>{{ e.campo }}</td>
+<td>{{ {'fn': 'omitido', 'error': 'valor distinto', 'alucinacion': 'alucinación'}[e.tipo] }}</td><td>{{ e.correcto if e.correcto is not none else '∅' }}</td><td>{{ e.extraido if e.extraido is not none else '∅' }}</td></tr>
+{% else %}<tr><td colspan="6">Sin discrepancias (o aún no hay patrón adjudicado para estos documentos).</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

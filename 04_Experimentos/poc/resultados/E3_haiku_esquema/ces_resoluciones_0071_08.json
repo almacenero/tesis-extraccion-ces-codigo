@@ -1,0 +1,45 @@
+{
+  "codigo_resolucion": "RPC-SO-37-No.590-2022",
+  "fecha": "2022-09-21",
+  "carreras": [
+    {
+      "articulo": "Artículo 1",
+      "tipo_tramite": "creacion",
+      "institucion": "Universidad San Gregorio de Portoviejo",
+      "carrera": "Diseño Gráfico",
+      "titulo": "Licenciado/a en Diseño Gráfico",
+      "nivel": "tercer nivel de grado",
+      "tipo_formacion": null,
+      "campo_amplio": null,
+      "campo_especifico": null,
+      "campo_detallado": null,
+      "modalidad": "Híbrida",
+      "lugar": "Sede Matriz Portoviejo",
+      "codigo_carrera": "1060-650212B01-H-1301",
+      "itinerarios": null,
+      "tabla_resumen": {
+        "institucion": "Universidad San Gregorio de Portoviejo",
+        "carrera": "Diseño Gráfico",
+        "titulo": "Licenciado/a en Diseño Gráfico",
+        "nivel": null,
+        "modalidad": "Híbrida",
+        "lugar": "Sede Matriz Portoviejo"
+      }
+    }
+  ],
+  "_meta": {
+    "enfoque": "E3",
+    "documento": "ces_resoluciones_0071_08",
+    "proveedor": "claude",
+    "modelo": "haiku",
+    "caracteres_entrada": 4789,
+    "fecha_ejecucion": "2026-10-24T01:54:02+00:00",
+    "error": null,
+    "latencia_s": 6.92,
+    "latencia_api_ms": 5913,
+    "modelo_exacto": "claude-haiku-5-5",
+    "tokens_entrada": 5117,
+    "tokens_salida": 1391,
+    "costo_lista_usd": 0.00135979
+  }
+}

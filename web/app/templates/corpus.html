@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Corpus{% endblock %}
+{% block contenido %}
+<h2>Corpus <small>({{ docs|length }} documentos)</small></h2>
+<input type="search" id="filtro" placeholder="Filtrar por código, clase, año…">
+{% if 'admin' in usuario.grupos %}
+<details><summary>Administrar patrón de referencia</summary>
+  <div class="grid"><button id="marcar" class="secondary">Marcar seleccionados en el patrón</button><button id="desmarcar" class="outline">Quitar del patrón</button></div>
+  <form method="post" action="/corpus/asignar"><label>Anotadores (un correo por línea, mínimo 3)<textarea name="emails" rows="3">{{ anotadores }}</textarea></label>
+  <button type="submit">Guardar anotadores y asignar la calibración (30)</button></form>
+</details>
+{% endif %}
+<table class="striped" id="tabla-corpus"><thead><tr>{% if 'admin' in usuario.grupos %}<th><input type="checkbox" id="todos"></th>{% endif %}
+<th>Documento</th><th>Resolución</th><th>Fecha</th><th>Clase</th><th>Págs.</th><th>Patrón</th><th>Anotadores</th><th>Enviadas</th><th>Adjudicado</th><th></th></tr></thead><tbody>
+{% for d in docs %}{% set s = estado[d.id] %}<tr>
+{% if 'admin' in usuario.grupos %}<td><input type="checkbox" class="sel" value="{{ d.id }}"></td>{% endif %}
+<td>{{ d.id }}</td><td>{{ d.codigo or '' }}</td><td>{{ d.fecha or '' }}</td><td>{{ d.clase }}</td><td>{{ d.paginas }}</td>
+<td>{{ '✓' if d.en_patron else '' }}</td><td><small>{{ (d.asignados or [])|join(', ') }}</small></td><td>{{ s.enviadas }}/2</td><td>{{ '✓' if s.gold else '' }}</td>
+<td><a href="/corpus/{{ d.id }}">Ver</a>{% if d.particion not in ('prueba', 'control') %} · <a href="/extraer?doc={{ d.id }}">Extraer</a>{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}
+{% block scripts %}<script src="/static/corpus.js"></script>{% endblock %}

@@ -1,0 +1,30 @@
+{
+ "codigo_resolucion": "RPC-SO-22-No.424-2017",
+ "fecha": "2017-06-28",
+ "carreras": [
+  {
+   "articulo": "Artículo 1",
+   "tipo_tramite": "rediseno",
+   "institucion": "Instituto Tecnológico Superior Ismael Pérez Pazmiño",
+   "carrera": "Tecnología Superior en Contabilidad",
+   "titulo": "Tecnólogo Superior en Contabilidad",
+   "nivel": "Tecnológico Superior",
+   "tipo_formacion": "Tecnológico Superior",
+   "campo_amplio": "Administración",
+   "campo_especifico": "Educación Comercial | Administración",
+   "campo_detallado": "Contabilidad y Auditoría",
+   "modalidad": "Presencial",
+   "lugar": "El Oro - Machala",
+   "codigo_carrera": "550411C01",
+   "itinerarios": [],
+   "tabla_resumen": {
+    "institucion": "Instituto Tecnológico Superior Ismael Pérez Pazmiño",
+    "carrera": "Tecnología Superior en Contabilidad",
+    "titulo": "Tecnólogo Superior en Contabilidad",
+    "nivel": "Tecnológico Superior",
+    "modalidad": "Presencial",
+    "lugar": "El Oro - Machala"
+   }
+  }
+ ]
+}

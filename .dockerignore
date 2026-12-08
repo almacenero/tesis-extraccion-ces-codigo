@@ -1,0 +1,9 @@
+# Contexto de la imagen web/Dockerfile = raiz del repo: solo se envia lo necesario.
+*
+!web
+!04_Experimentos
+!gaceta_ces
+!01_Documento
+**/.venv
+**/__pycache__
+04_Experimentos/poc

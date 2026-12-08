@@ -1,0 +1,20 @@
+{
+  "codigo_resolucion": "RPC-SO-14-No.267-2020",
+  "fecha": "2020-06-03",
+  "carreras": [],
+  "_meta": {
+    "enfoque": "E3",
+    "documento": "ces_resoluciones_0090_09",
+    "proveedor": "claude",
+    "modelo": "sonnet",
+    "caracteres_entrada": 5858,
+    "fecha_ejecucion": "2026-10-24T01:53:30+00:00",
+    "error": null,
+    "latencia_s": 3.17,
+    "latencia_api_ms": 1988,
+    "modelo_exacto": "claude-sonnet-5-5",
+    "tokens_entrada": 5452,
+    "tokens_salida": 177,
+    "costo_lista_usd": 0.0162069
+  }
+}

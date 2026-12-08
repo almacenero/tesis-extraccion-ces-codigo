@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block contenido %}
+<hgroup><h2>Extracción de resoluciones del CES</h2>
+<p>Herramienta de investigación del TFM: extracción con modelos de lenguaje, construcción del patrón de referencia y evaluación.</p></hgroup>
+<div class="grid">
+  <article><header>Corpus</header><p class="cifra">{{ n_docs }}</p><small>documentos · {{ n_patron }} en el patrón</small></article>
+  <article><header>Patrón adjudicado</header><p class="cifra">{{ n_gold }}</p><small>documentos con anotación final</small></article>
+  <article><header>Experimentos</header><p class="cifra">{{ n_exp }}</p><small>lotes lanzados</small></article>
+</div>
+<div class="grid">
+  <a role="button" href="/extraer">Extraer un documento</a>
+  {% if 'anotador' in usuario.grupos or 'admin' in usuario.grupos %}<a role="button" class="secondary" href="/anotar">Mis anotaciones</a>{% endif %}
+  <a role="button" class="contrast" href="/experimentos">Resultados</a>
+</div>
+{% endblock %}

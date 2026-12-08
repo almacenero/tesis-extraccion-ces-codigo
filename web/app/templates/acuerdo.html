@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block titulo %}Acuerdo{% endblock %}
+{% macro num(v, f='%.2f') %}{{ f|format(v) if v is not none else '—' }}{% endmacro %}
+{% block contenido %}
+<h2>Acuerdo entre anotadores</h2>
+<p>Se mide antes de adjudicar, entre las dos anotaciones independientes de cada documento. Un campo con κ &lt; 0,80 vuelve a la guía y se anota de nuevo (sección 1.6). La <strong>F1 entre anotadores</strong> de la prueba fija el techo alcanzable: si un campo crítico queda por debajo de 0,90, su umbral de suficiencia se ajusta a ese valor.</p>
+<details><summary><small>¿Qué significa cada columna?</small></summary><small><strong>F1 entre anotadores</strong>: cuánto coincide una anotación con la otra (1 = idénticas). <strong>Coincidencia exacta</strong>: entre los casos en que alguno de los dos anotó un valor, proporción en que anotaron el mismo. <strong>κ</strong>: acuerdo descontando el azar, en los campos con pocas opciones. <strong>κ de presencia</strong>: acuerdo sobre si el dato consta o no en el documento.</small></details>
+{% for b in bloques %}
+<h4>{{ b.titulo }} <small>({{ b.n_docs }} documentos con dos anotaciones enviadas)</small></h4>
+{% if b.n_docs %}
+<table class="striped compacta"><thead><tr><th>Campo</th><th>Pares</th><th>F1 entre anotadores</th><th>Coincidencia exacta</th><th>κ</th><th>κ de presencia</th></tr></thead><tbody>
+{% for c, a in b.acuerdo.items() %}<tr><td>{{ c }}{% if a.critico %} *{% endif %}</td><td>{{ a.n }}</td>
+<td class="{{ 'bajo' if a.f1 is not none and a.f1 < 0.9 }}">{{ num(a.f1) }}</td>
+<td>{{ '%.0f %%'|format(a.exacta * 100) if a.exacta is not none else '—' }}</td>
+<td class="{{ 'bajo' if a.kappa is not none and a.kappa < 0.8 }}">{{ num(a.kappa) }}</td>
+<td class="{{ 'bajo' if a.kappa_presencia is not none and a.kappa_presencia < 0.8 }}">{{ num(a.kappa_presencia) }}</td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p><small>Todavía no hay documentos con dos anotaciones enviadas.</small></p>{% endif %}
+<p><small><strong>Calidad del texto</strong> (criterio de estratos, sección 1.6): {% if b.calidad.n %}κ = {{ num(b.calidad.kappa) }}{% if b.calidad.kappa is not none and b.calidad.kappa < 0.8 %} <span class="bajo">— por debajo de 0,80: revisar la definición D5 de la guía</span>{% endif %}, coincidencia {{ '%.0f %%'|format(b.calidad.exacta * 100) }} en {{ b.calidad.n }} documentos{% else %}sin pares todavía{% endif %}.</small></p>
+{% if b.reclasificacion %}
+<table class="striped compacta"><thead><tr><th>Estrato del sorteo ↓ / calidad adjudicada →</th>{% for e in ESTRATOS %}<th>{{ e }}</th>{% endfor %}</tr></thead><tbody>
+{% for s in ESTRATOS %}<tr><td>{{ s }}</td>{% for e in ESTRATOS %}{% set n = b.reclasificacion.get(s ~ '|' ~ e, 0) %}<td class="{{ 'bajo' if n and s != e }}">{{ n }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table>
+<small>Fuera de la diagonal: documentos que la regla provisional del sorteo clasificó distinto de lo que validaron los anotadores. El análisis usa la calidad adjudicada (posestratificación).</small>
+{% endif %}
+{% endfor %}
+<h4>Umbrales de suficiencia resultantes (campos críticos)</h4>
+<table class="striped compacta"><thead><tr><th>Campo</th><th>F1 entre anotadores (prueba)</th><th>Umbral de F1</th></tr></thead><tbody>
+{% for c, u in umbrales.items() %}<tr><td>{{ c }}</td><td>{{ num(u.f1_anotadores) }}</td><td>{{ num(u.umbral) }}{% if u.ajustado %} (ajustado){% endif %}</td></tr>{% endfor %}
+</tbody></table>
+<small>* campo crítico.</small>
+{% endblock %}

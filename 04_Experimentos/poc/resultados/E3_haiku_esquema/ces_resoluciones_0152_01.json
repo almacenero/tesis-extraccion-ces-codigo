@@ -1,0 +1,45 @@
+{
+  "codigo_resolucion": null,
+  "fecha": "2015-05-27",
+  "carreras": [
+    {
+      "articulo": "Artículo 1",
+      "tipo_tramite": "creacion",
+      "institucion": "UNIVERSIDAD REGIONAL AMAZÓNICA IKIAM",
+      "carrera": "INGENIERÍA EN CIENCIAS DEL AGUA",
+      "titulo": "INGENIERO/A EN CIENCIAS DEL AGUA",
+      "nivel": "TERCER NIVEL",
+      "tipo_formacion": null,
+      "campo_amplio": null,
+      "campo_detallado": null,
+      "campo_especifico": null,
+      "modalidad": "PRESENCIAL",
+      "lugar": "TENA",
+      "codigo_carrera": null,
+      "itinerarios": null,
+      "tabla_resumen": {
+        "institucion": "UNIVERSIDAD REGIONAL AMAZÓNICA IKIAM",
+        "carrera": "INGENIERÍA EN CIENCIAS DEL AGUA",
+        "titulo": "INGENIERO/A EN CIENCIAS DEL AGUA",
+        "nivel": "TERCER NIVEL",
+        "modalidad": "PRESENCIAL",
+        "lugar": "TENA"
+      }
+    }
+  ],
+  "_meta": {
+    "enfoque": "E3",
+    "documento": "ces_resoluciones_0152_01",
+    "proveedor": "claude",
+    "modelo": "haiku",
+    "caracteres_entrada": 7143,
+    "fecha_ejecucion": "2026-10-24T01:55:05+00:00",
+    "error": null,
+    "latencia_s": 13.88,
+    "latencia_api_ms": 12602,
+    "modelo_exacto": "claude-haiku-5-5",
+    "tokens_entrada": 6192,
+    "tokens_salida": 3093,
+    "costo_lista_usd": 0.0024257899999999997
+  }
+}

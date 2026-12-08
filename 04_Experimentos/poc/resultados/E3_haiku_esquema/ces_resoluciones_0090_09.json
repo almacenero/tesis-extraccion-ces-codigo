@@ -1,0 +1,20 @@
+{
+  "codigo_resolucion": "RPC-SO-14-No.267-2020",
+  "fecha": "2020-06-03",
+  "carreras": [],
+  "_meta": {
+    "enfoque": "E3",
+    "documento": "ces_resoluciones_0090_09",
+    "proveedor": "claude",
+    "modelo": "haiku",
+    "caracteres_entrada": 5858,
+    "fecha_ejecucion": "2026-10-24T01:54:15+00:00",
+    "error": null,
+    "latencia_s": 3.5,
+    "latencia_api_ms": 2332,
+    "modelo_exacto": "claude-haiku-5-5",
+    "tokens_entrada": 5450,
+    "tokens_salida": 389,
+    "costo_lista_usd": 0.0009253900000000001
+  }
+}

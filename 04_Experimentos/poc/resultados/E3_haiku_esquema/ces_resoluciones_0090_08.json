@@ -1,0 +1,45 @@
+{
+  "codigo_resolucion": "RPC-SO-34-No.443-2015",
+  "fecha": "2015-09-23",
+  "carreras": [
+    {
+      "articulo": "Artículo 1",
+      "tipo_tramite": "rediseno",
+      "institucion": "Universidad Estatal Amazónica",
+      "carrera": "Ingeniería Ambiental",
+      "titulo": "Ingeniero/ Ambiental",
+      "nivel": "Tercer Nivel",
+      "tipo_formacion": "Ingenierías, Arquitectura y Ciencias Básicas",
+      "campo_amplio": "Ingeniería, Industria y Construcción",
+      "campo_especifico": "Ingeniería y profesiones afines",
+      "campo_detallado": "Tecnología de Protección del Medio Ambiente",
+      "modalidad": "Presencial",
+      "lugar": "Puyo, Sede Matriz",
+      "codigo_carrera": "1058650712401",
+      "itinerarios": null,
+      "tabla_resumen": {
+        "institucion": "Universidad Estatal Amazónica",
+        "carrera": "Ingeniería Ambiental",
+        "titulo": "Ingeniero/ Ambiental",
+        "nivel": "Tercer Nivel",
+        "modalidad": "Presencial",
+        "lugar": "Puyo"
+      }
+    }
+  ],
+  "_meta": {
+    "enfoque": "E3",
+    "documento": "ces_resoluciones_0090_08",
+    "proveedor": "claude",
+    "modelo": "haiku",
+    "caracteres_entrada": 8789,
+    "fecha_ejecucion": "2026-10-24T01:54:25+00:00",
+    "error": null,
+    "latencia_s": 10.62,
+    "latencia_api_ms": 9570,
+    "modelo_exacto": "claude-haiku-5-5",
+    "tokens_entrada": 6898,
+    "tokens_salida": 2371,
+    "costo_lista_usd": 0.0022059899999999997
+  }
+}

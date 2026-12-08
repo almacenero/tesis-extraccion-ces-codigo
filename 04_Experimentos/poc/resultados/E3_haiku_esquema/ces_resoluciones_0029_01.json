@@ -1,0 +1,45 @@
+{
+  "codigo_resolucion": "RPC-SO-49-No.750-2025",
+  "fecha": "2025-12-17",
+  "carreras": [
+    {
+      "articulo": "Artículo Único",
+      "tipo_tramite": "ajuste_sustantivo",
+      "institucion": "Escuela Superior Politécnica de Chimborazo",
+      "carrera": "Electricidad",
+      "titulo": null,
+      "nivel": "tercer nivel de grado",
+      "tipo_formacion": null,
+      "campo_amplio": null,
+      "campo_especifico": null,
+      "campo_detallado": null,
+      "modalidad": null,
+      "lugar": "Sede Matriz Riobamba",
+      "codigo_carrera": "650713A01-P-0601",
+      "itinerarios": null,
+      "tabla_resumen": {
+        "institucion": "Escuela Superior Politécnica de Chimborazo",
+        "carrera": "Electricidad",
+        "titulo": null,
+        "nivel": null,
+        "modalidad": null,
+        "lugar": "Sede Matriz Riobamba"
+      }
+    }
+  ],
+  "_meta": {
+    "enfoque": "E3",
+    "documento": "ces_resoluciones_0029_01",
+    "proveedor": "claude",
+    "modelo": "haiku",
+    "caracteres_entrada": 9891,
+    "fecha_ejecucion": "2026-10-24T01:54:11+00:00",
+    "error": null,
+    "latencia_s": 9.06,
+    "latencia_api_ms": 8070,
+    "modelo_exacto": "claude-haiku-5-5",
+    "tokens_entrada": 7235,
+    "tokens_salida": 2000,
+    "costo_lista_usd": 0.00208789
+  }
+}

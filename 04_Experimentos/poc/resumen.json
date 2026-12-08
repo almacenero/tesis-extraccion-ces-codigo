@@ -1,0 +1,1038 @@
+{
+  "E1_reglas": [
+    {
+      "documento": "ces_resoluciones_0174_07",
+      "clase": "digital",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 1,
+      "campos_posibles": 12,
+      "con_tabla": 0,
+      "anclaje": {
+        "emitidos": 0,
+        "anclados": 0,
+        "tasa_anclaje": null,
+        "no_anclados": []
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 0.0028,
+      "tokens_entrada": null,
+      "tokens_salida": null,
+      "costo_lista_usd": 0.0,
+      "modelo_exacto": null
+    },
+    {
+      "documento": "ces_resoluciones_0071_08",
+      "clase": "digital",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 6,
+      "campos_posibles": 12,
+      "con_tabla": 0,
+      "anclaje": {
+        "emitidos": 5,
+        "anclados": 5,
+        "tasa_anclaje": 1.0,
+        "no_anclados": []
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 0.0007,
+      "tokens_entrada": null,
+      "tokens_salida": null,
+      "costo_lista_usd": 0.0,
+      "modelo_exacto": null
+    },
+    {
+      "documento": "ces_resoluciones_0029_01",
+      "clase": "digital",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 3,
+      "campos_posibles": 12,
+      "con_tabla": 0,
+      "anclaje": {
+        "emitidos": 2,
+        "anclados": 2,
+        "tasa_anclaje": 1.0,
+        "no_anclados": []
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 0.001,
+      "tokens_entrada": null,
+      "tokens_salida": null,
+      "costo_lista_usd": 0.0,
+      "modelo_exacto": null
+    },
+    {
+      "documento": "ces_resoluciones_0090_09",
+      "clase": "digital",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 1,
+      "campos_posibles": 12,
+      "con_tabla": 0,
+      "anclaje": {
+        "emitidos": 1,
+        "anclados": 1,
+        "tasa_anclaje": 1.0,
+        "no_anclados": []
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 0.0006,
+      "tokens_entrada": null,
+      "tokens_salida": null,
+      "costo_lista_usd": 0.0,
+      "modelo_exacto": null
+    },
+    {
+      "documento": "ces_resoluciones_0090_08",
+      "clase": "escaneado",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 6,
+      "campos_posibles": 12,
+      "con_tabla": 0,
+      "anclaje": {
+        "emitidos": 5,
+        "anclados": 5,
+        "tasa_anclaje": 1.0,
+        "no_anclados": []
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 0.0012,
+      "tokens_entrada": null,
+      "tokens_salida": null,
+      "costo_lista_usd": 0.0,
+      "modelo_exacto": null
+    },
+    {
+      "documento": "ces_resoluciones_0018_02",
+      "clase": "escaneado",
+      "valido": true,
+      "carreras": 0,
+      "campos_llenos": 0,
+      "campos_posibles": 0,
+      "con_tabla": 0,
+      "anclaje": {
+        "emitidos": 0,
+        "anclados": 0,
+        "tasa_anclaje": null,
+        "no_anclados": []
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 0.0011,
+      "tokens_entrada": null,
+      "tokens_salida": null,
+      "costo_lista_usd": 0.0,
+      "modelo_exacto": null
+    },
+    {
+      "documento": "ces_resoluciones_0012_02",
+      "clase": "escaneado",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 1,
+      "campos_posibles": 12,
+      "con_tabla": 0,
+      "anclaje": {
+        "emitidos": 1,
+        "anclados": 1,
+        "tasa_anclaje": 1.0,
+        "no_anclados": []
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 0.0009,
+      "tokens_entrada": null,
+      "tokens_salida": null,
+      "costo_lista_usd": 0.0,
+      "modelo_exacto": null
+    },
+    {
+      "documento": "ces_resoluciones_0152_01",
+      "clase": "escaneado",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 1,
+      "campos_posibles": 12,
+      "con_tabla": 0,
+      "anclaje": {
+        "emitidos": 0,
+        "anclados": 0,
+        "tasa_anclaje": null,
+        "no_anclados": []
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 0.0007,
+      "tokens_entrada": null,
+      "tokens_salida": null,
+      "costo_lista_usd": 0.0,
+      "modelo_exacto": null
+    }
+  ],
+  "E2_sonnet_libre": [
+    {
+      "documento": "ces_resoluciones_0174_07",
+      "clase": "digital",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 3,
+      "campos_posibles": 12,
+      "con_tabla": 0,
+      "anclaje": {
+        "emitidos": 2,
+        "anclados": 2,
+        "tasa_anclaje": 1.0,
+        "no_anclados": []
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 3.5,
+      "tokens_entrada": 5852,
+      "tokens_salida": 235,
+      "costo_lista_usd": 0.025754,
+      "modelo_exacto": "claude-sonnet-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0071_08",
+      "clase": "digital",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 8,
+      "campos_posibles": 12,
+      "con_tabla": 1,
+      "anclaje": {
+        "emitidos": 7,
+        "anclados": 4,
+        "tasa_anclaje": 0.5714285714285714,
+        "no_anclados": [
+          {
+            "campo": "titulo",
+            "valor": "Licenciado/a en Diseño Gráfico"
+          },
+          {
+            "campo": "lugar",
+            "valor": "Sede Matriz Portoviejo"
+          },
+          {
+            "campo": "codigo_carrera",
+            "valor": "1060-650212B01-H-1301"
+          }
+        ]
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 3.84,
+      "tokens_entrada": 4679,
+      "tokens_salida": 366,
+      "costo_lista_usd": 0.0164479,
+      "modelo_exacto": "claude-sonnet-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0029_01",
+      "clase": "digital",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 6,
+      "campos_posibles": 12,
+      "con_tabla": 0,
+      "anclaje": {
+        "emitidos": 5,
+        "anclados": 4,
+        "tasa_anclaje": 0.8,
+        "no_anclados": [
+          {
+            "campo": "lugar",
+            "valor": "Sede Matriz Riobamba"
+          }
+        ]
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 3.31,
+      "tokens_entrada": 6797,
+      "tokens_salida": 246,
+      "costo_lista_usd": 0.023719900000000002,
+      "modelo_exacto": "claude-sonnet-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0090_09",
+      "clase": "digital",
+      "valido": true,
+      "carreras": 0,
+      "campos_llenos": 0,
+      "campos_posibles": 0,
+      "con_tabla": 0,
+      "anclaje": {
+        "emitidos": 0,
+        "anclados": 0,
+        "tasa_anclaje": null,
+        "no_anclados": []
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 2.75,
+      "tokens_entrada": 5012,
+      "tokens_salida": 49,
+      "costo_lista_usd": 0.0146099,
+      "modelo_exacto": "claude-sonnet-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0090_08",
+      "clase": "escaneado",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 12,
+      "campos_posibles": 12,
+      "con_tabla": 1,
+      "anclaje": {
+        "emitidos": 11,
+        "anclados": 9,
+        "tasa_anclaje": 0.8181818181818182,
+        "no_anclados": [
+          {
+            "campo": "titulo",
+            "valor": "Ingeniero/a Ambiental"
+          },
+          {
+            "campo": "nivel",
+            "valor": "Tercer Nivel"
+          }
+        ]
+      },
+      "alertas": {
+        "R1": 1,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [
+        {
+          "regla": "R1",
+          "estado": "alerta",
+          "comparados": 6,
+          "discrepancias": [
+            {
+              "campo": "institucion",
+              "prosa": "Universidad Estatal Amazónica",
+              "tabla": "Universidad lngeniería Estatal Amazónica"
+            },
+            {
+              "campo": "lugar",
+              "prosa": "Puyo, Sede Matriz.",
+              "tabla": "Puyo"
+            }
+          ]
+        }
+      ],
+      "latencia_s": 4.1,
+      "tokens_entrada": 6460,
+      "tokens_salida": 420,
+      "costo_lista_usd": 0.0241119,
+      "modelo_exacto": "claude-sonnet-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0018_02",
+      "clase": "escaneado",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 11,
+      "campos_posibles": 12,
+      "con_tabla": 1,
+      "anclaje": {
+        "emitidos": 10,
+        "anclados": 9,
+        "tasa_anclaje": 0.9,
+        "no_anclados": [
+          {
+            "campo": "nivel",
+            "valor": "Tercer Nivel"
+          }
+        ]
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 8.87,
+      "tokens_entrada": 7071,
+      "tokens_salida": 1130,
+      "costo_lista_usd": 0.0336559,
+      "modelo_exacto": "claude-sonnet-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0012_02",
+      "clase": "escaneado",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 4,
+      "campos_posibles": 12,
+      "con_tabla": 1,
+      "anclaje": {
+        "emitidos": 3,
+        "anclados": 3,
+        "tasa_anclaje": 1.0,
+        "no_anclados": []
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 9.68,
+      "tokens_entrada": 5840,
+      "tokens_salida": 1159,
+      "costo_lista_usd": 0.029021900000000003,
+      "modelo_exacto": "claude-sonnet-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0152_01",
+      "clase": "escaneado",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 7,
+      "campos_posibles": 12,
+      "con_tabla": 1,
+      "anclaje": {
+        "emitidos": 6,
+        "anclados": 4,
+        "tasa_anclaje": 0.6666666666666666,
+        "no_anclados": [
+          {
+            "campo": "titulo",
+            "valor": "INGENIERO/A EN CIENCIAS DEL AGUA"
+          },
+          {
+            "campo": "nivel",
+            "valor": "TERCER NIVEL"
+          }
+        ]
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 8.95,
+      "tokens_entrada": 5754,
+      "tokens_salida": 1120,
+      "costo_lista_usd": 0.028287899999999998,
+      "modelo_exacto": "claude-sonnet-5-5"
+    }
+  ],
+  "E3_sonnet_esquema": [
+    {
+      "documento": "ces_resoluciones_0174_07",
+      "clase": "digital",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 3,
+      "campos_posibles": 12,
+      "con_tabla": 0,
+      "anclaje": {
+        "emitidos": 2,
+        "anclados": 2,
+        "tasa_anclaje": 1.0,
+        "no_anclados": []
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 3.63,
+      "tokens_entrada": 6292,
+      "tokens_salida": 310,
+      "costo_lista_usd": 0.020896900000000003,
+      "modelo_exacto": "claude-sonnet-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0071_08",
+      "clase": "digital",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 8,
+      "campos_posibles": 12,
+      "con_tabla": 1,
+      "anclaje": {
+        "emitidos": 7,
+        "anclados": 4,
+        "tasa_anclaje": 0.5714285714285714,
+        "no_anclados": [
+          {
+            "campo": "titulo",
+            "valor": "Licenciado/a en Diseño Gráfico"
+          },
+          {
+            "campo": "lugar",
+            "valor": "Sede Matriz Portoviejo"
+          },
+          {
+            "campo": "codigo_carrera",
+            "valor": "1060-650212B01-H-1301"
+          }
+        ]
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 4.03,
+      "tokens_entrada": 5119,
+      "tokens_salida": 441,
+      "costo_lista_usd": 0.0175149,
+      "modelo_exacto": "claude-sonnet-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0029_01",
+      "clase": "digital",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 6,
+      "campos_posibles": 12,
+      "con_tabla": 0,
+      "anclaje": {
+        "emitidos": 5,
+        "anclados": 4,
+        "tasa_anclaje": 0.8,
+        "no_anclados": [
+          {
+            "campo": "lugar",
+            "valor": "Sede Matriz Riobamba"
+          }
+        ]
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 3.84,
+      "tokens_entrada": 7237,
+      "tokens_salida": 321,
+      "costo_lista_usd": 0.0247869,
+      "modelo_exacto": "claude-sonnet-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0090_09",
+      "clase": "digital",
+      "valido": true,
+      "carreras": 0,
+      "campos_llenos": 0,
+      "campos_posibles": 0,
+      "con_tabla": 0,
+      "anclaje": {
+        "emitidos": 0,
+        "anclados": 0,
+        "tasa_anclaje": null,
+        "no_anclados": []
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 3.17,
+      "tokens_entrada": 5452,
+      "tokens_salida": 177,
+      "costo_lista_usd": 0.0162069,
+      "modelo_exacto": "claude-sonnet-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0090_08",
+      "clase": "escaneado",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 12,
+      "campos_posibles": 12,
+      "con_tabla": 1,
+      "anclaje": {
+        "emitidos": 11,
+        "anclados": 6,
+        "tasa_anclaje": 0.5454545454545454,
+        "no_anclados": [
+          {
+            "campo": "titulo",
+            "valor": "Ingeniero/a Ambiental"
+          },
+          {
+            "campo": "nivel",
+            "valor": "Tercer Nivel"
+          },
+          {
+            "campo": "tipo_formacion",
+            "valor": "Ingenierías, Arquitectura y Ciencias Básicas"
+          },
+          {
+            "campo": "campo_especifico",
+            "valor": "Ingeniería y profesiones afines"
+          },
+          {
+            "campo": "campo_detallado",
+            "valor": "Tecnología de Protección del Medio Ambiente"
+          }
+        ]
+      },
+      "alertas": {
+        "R1": 1,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [
+        {
+          "regla": "R1",
+          "estado": "alerta",
+          "comparados": 6,
+          "discrepancias": [
+            {
+              "campo": "lugar",
+              "prosa": "Puyo, Sede Matriz",
+              "tabla": "Puyo"
+            }
+          ]
+        }
+      ],
+      "latencia_s": 4.18,
+      "tokens_entrada": 6900,
+      "tokens_salida": 482,
+      "costo_lista_usd": 0.0250489,
+      "modelo_exacto": "claude-sonnet-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0018_02",
+      "clase": "escaneado",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 11,
+      "campos_posibles": 12,
+      "con_tabla": 1,
+      "anclaje": {
+        "emitidos": 10,
+        "anclados": 9,
+        "tasa_anclaje": 0.9,
+        "no_anclados": [
+          {
+            "campo": "nivel",
+            "valor": "Tercer Nivel"
+          }
+        ]
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 6.12,
+      "tokens_entrada": 7511,
+      "tokens_salida": 772,
+      "costo_lista_usd": 0.0303929,
+      "modelo_exacto": "claude-sonnet-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0012_02",
+      "clase": "escaneado",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 5,
+      "campos_posibles": 12,
+      "con_tabla": 1,
+      "anclaje": {
+        "emitidos": 4,
+        "anclados": 4,
+        "tasa_anclaje": 1.0,
+        "no_anclados": []
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 3.76,
+      "tokens_entrada": 6280,
+      "tokens_salida": 368,
+      "costo_lista_usd": 0.0214289,
+      "modelo_exacto": "claude-sonnet-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0152_01",
+      "clase": "escaneado",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 8,
+      "campos_posibles": 12,
+      "con_tabla": 1,
+      "anclaje": {
+        "emitidos": 7,
+        "anclados": 5,
+        "tasa_anclaje": 0.7142857142857143,
+        "no_anclados": [
+          {
+            "campo": "titulo",
+            "valor": "Ingeniero/a en Ciencias del Agua"
+          },
+          {
+            "campo": "nivel",
+            "valor": "Tercer Nivel"
+          }
+        ]
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 3.88,
+      "tokens_entrada": 6194,
+      "tokens_salida": 433,
+      "costo_lista_usd": 0.0217349,
+      "modelo_exacto": "claude-sonnet-5-5"
+    }
+  ],
+  "E3_haiku_esquema": [
+    {
+      "documento": "ces_resoluciones_0174_07",
+      "clase": "digital",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 5,
+      "campos_posibles": 12,
+      "con_tabla": 0,
+      "anclaje": {
+        "emitidos": 4,
+        "anclados": 4,
+        "tasa_anclaje": 1.0,
+        "no_anclados": []
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 7.29,
+      "tokens_entrada": 6290,
+      "tokens_salida": 1373,
+      "costo_lista_usd": 0.0019443000000000004,
+      "modelo_exacto": "claude-haiku-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0071_08",
+      "clase": "digital",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 8,
+      "campos_posibles": 12,
+      "con_tabla": 1,
+      "anclaje": {
+        "emitidos": 7,
+        "anclados": 4,
+        "tasa_anclaje": 0.5714285714285714,
+        "no_anclados": [
+          {
+            "campo": "titulo",
+            "valor": "Licenciado/a en Diseño Gráfico"
+          },
+          {
+            "campo": "lugar",
+            "valor": "Sede Matriz Portoviejo"
+          },
+          {
+            "campo": "codigo_carrera",
+            "valor": "1060-650212B01-H-1301"
+          }
+        ]
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 6.92,
+      "tokens_entrada": 5117,
+      "tokens_salida": 1391,
+      "costo_lista_usd": 0.00135979,
+      "modelo_exacto": "claude-haiku-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0029_01",
+      "clase": "digital",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 6,
+      "campos_posibles": 12,
+      "con_tabla": 1,
+      "anclaje": {
+        "emitidos": 5,
+        "anclados": 4,
+        "tasa_anclaje": 0.8,
+        "no_anclados": [
+          {
+            "campo": "lugar",
+            "valor": "Sede Matriz Riobamba"
+          }
+        ]
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 9.06,
+      "tokens_entrada": 7235,
+      "tokens_salida": 2000,
+      "costo_lista_usd": 0.00208789,
+      "modelo_exacto": "claude-haiku-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0090_09",
+      "clase": "digital",
+      "valido": true,
+      "carreras": 0,
+      "campos_llenos": 0,
+      "campos_posibles": 0,
+      "con_tabla": 0,
+      "anclaje": {
+        "emitidos": 0,
+        "anclados": 0,
+        "tasa_anclaje": null,
+        "no_anclados": []
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 3.5,
+      "tokens_entrada": 5450,
+      "tokens_salida": 389,
+      "costo_lista_usd": 0.0009253900000000001,
+      "modelo_exacto": "claude-haiku-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0090_08",
+      "clase": "escaneado",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 12,
+      "campos_posibles": 12,
+      "con_tabla": 1,
+      "anclaje": {
+        "emitidos": 11,
+        "anclados": 6,
+        "tasa_anclaje": 0.5454545454545454,
+        "no_anclados": [
+          {
+            "campo": "titulo",
+            "valor": "Ingeniero/ Ambiental"
+          },
+          {
+            "campo": "nivel",
+            "valor": "Tercer Nivel"
+          },
+          {
+            "campo": "tipo_formacion",
+            "valor": "Ingenierías, Arquitectura y Ciencias Básicas"
+          },
+          {
+            "campo": "campo_especifico",
+            "valor": "Ingeniería y profesiones afines"
+          },
+          {
+            "campo": "campo_detallado",
+            "valor": "Tecnología de Protección del Medio Ambiente"
+          }
+        ]
+      },
+      "alertas": {
+        "R1": 1,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [
+        {
+          "regla": "R1",
+          "estado": "alerta",
+          "comparados": 6,
+          "discrepancias": [
+            {
+              "campo": "lugar",
+              "prosa": "Puyo, Sede Matriz",
+              "tabla": "Puyo"
+            }
+          ]
+        }
+      ],
+      "latencia_s": 10.62,
+      "tokens_entrada": 6898,
+      "tokens_salida": 2371,
+      "costo_lista_usd": 0.0022059899999999997,
+      "modelo_exacto": "claude-haiku-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0018_02",
+      "clase": "escaneado",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 12,
+      "campos_posibles": 12,
+      "con_tabla": 1,
+      "anclaje": {
+        "emitidos": 11,
+        "anclados": 10,
+        "tasa_anclaje": 0.9090909090909091,
+        "no_anclados": [
+          {
+            "campo": "nivel",
+            "valor": "Tercer Nivel"
+          }
+        ]
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 11.1,
+      "tokens_entrada": 7509,
+      "tokens_salida": 2309,
+      "costo_lista_usd": 0.0022971899999999997,
+      "modelo_exacto": "claude-haiku-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0012_02",
+      "clase": "escaneado",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 6,
+      "campos_posibles": 12,
+      "con_tabla": 1,
+      "anclaje": {
+        "emitidos": 5,
+        "anclados": 4,
+        "tasa_anclaje": 0.8,
+        "no_anclados": [
+          {
+            "campo": "lugar",
+            "valor": "Sede Matriz; Sede Quito"
+          }
+        ]
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 14.73,
+      "tokens_entrada": 6278,
+      "tokens_salida": 3142,
+      "costo_lista_usd": 0.0024674899999999997,
+      "modelo_exacto": "claude-haiku-5-5"
+    },
+    {
+      "documento": "ces_resoluciones_0152_01",
+      "clase": "escaneado",
+      "valido": true,
+      "carreras": 1,
+      "campos_llenos": 7,
+      "campos_posibles": 12,
+      "con_tabla": 1,
+      "anclaje": {
+        "emitidos": 6,
+        "anclados": 4,
+        "tasa_anclaje": 0.6666666666666666,
+        "no_anclados": [
+          {
+            "campo": "titulo",
+            "valor": "INGENIERO/A EN CIENCIAS DEL AGUA"
+          },
+          {
+            "campo": "nivel",
+            "valor": "TERCER NIVEL"
+          }
+        ]
+      },
+      "alertas": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0
+      },
+      "detalle_alertas": [],
+      "latencia_s": 13.88,
+      "tokens_entrada": 6192,
+      "tokens_salida": 3093,
+      "costo_lista_usd": 0.0024257899999999997,
+      "modelo_exacto": "claude-haiku-5-5"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "codigo_resolucion": "RPC-SO-35-No.715-2016",
+  "fecha": "2016-09-28",
+  "carreras": [
+    {
+      "articulo": "Artículo 1",
+      "tipo_tramite": "rediseno",
+      "institucion": "Universidad del Azuay",
+      "carrera": "Derecho",
+      "titulo": "Abogado/a",
+      "nivel": "Tercer Nivel",
+      "tipo_formacion": "Licenciaturas",
+      "campo_amplio": "Ciencias Sociales, Periodismo, Información y Derecho",
+      "campo_especifico": "Derecho",
+      "campo_detallado": "Derecho",
+      "modalidad": "Presencial",
+      "lugar": "Sede Matriz",
+      "codigo_carrera": null,
+      "itinerarios": null,
+      "tabla_resumen": {
+        "institucion": "Universidad del Azuay",
+        "carrera": "Derecho",
+        "titulo": "Abogado/a",
+        "nivel": "Tercer Nivel",
+        "modalidad": "Presencial",
+        "lugar": "Sede Matriz"
+      }
+    }
+  ],
+  "_meta": {
+    "enfoque": "E3",
+    "documento": "ces_resoluciones_0018_02",
+    "proveedor": "claude",
+    "modelo": "sonnet",
+    "caracteres_entrada": 10257,
+    "fecha_ejecucion": "2026-10-24T01:53:40+00:00",
+    "error": null,
+    "latencia_s": 6.12,
+    "latencia_api_ms": 5137,
+    "modelo_exacto": "claude-sonnet-5-5",
+    "tokens_entrada": 7511,
+    "tokens_salida": 772,
+    "costo_lista_usd": 0.0303929
+  }
+}

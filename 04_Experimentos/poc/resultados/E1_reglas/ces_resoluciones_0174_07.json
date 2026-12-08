@@ -1,0 +1,29 @@
+{
+  "codigo_resolucion": "RPC-SO-01-No.006-2023",
+  "fecha": "2023-01-05",
+  "carreras": [
+    {
+      "articulo": "Artículo Único",
+      "tipo_tramite": "ajuste_sustantivo",
+      "institucion": null,
+      "carrera": null,
+      "titulo": null,
+      "nivel": null,
+      "tipo_formacion": null,
+      "campo_amplio": null,
+      "campo_especifico": null,
+      "campo_detallado": null,
+      "modalidad": null,
+      "lugar": null,
+      "codigo_carrera": null,
+      "itinerarios": null,
+      "tabla_resumen": null
+    }
+  ],
+  "_meta": {
+    "enfoque": "E1",
+    "documento": "ces_resoluciones_0174_07",
+    "latencia_s": 0.0028,
+    "costo_usd": 0.0
+  }
+}

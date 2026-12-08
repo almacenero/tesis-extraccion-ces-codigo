@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titulo %}Resultado{% endblock %}
+{% block contenido %}
+<hgroup><h2>{{ e.registro.codigo_resolucion or 'Resolución sin código' }}</h2>
+<p>{{ describir(e.config) }} · {{ e.origen }} · {{ e.registro.fecha or 'sin fecha' }} · <a href="{{ pdf }}" target="_blank">PDF</a></p></hgroup>
+{% if e.meta.error %}<article class="aviso">Error: {{ e.meta.error }}</article>{% endif %}
+<p class="origen auto">Extracción automática, sin revisión humana · {{ describir(e.config) }}</p>
+<p><small>{{ e.meta.latencia_s }} s{% if e.meta.tokens_entrada %} · {{ e.meta.tokens_entrada }} tokens de entrada · {{ e.meta.tokens_salida }} de salida{% endif %}
+ · valores encontrados tal cual en el texto: {{ anclaje.anclados }} de {{ anclaje.emitidos }}{% if e.meta.modelo_exacto %} · {{ e.meta.modelo_exacto }}{% endif %}</small></p>
+<p class="nota-apoyo"><small>Las verificaciones son señales automáticas de apoyo: no sustituyen la revisión de la resolución original ni constituyen un pronunciamiento del CES.</small></p>
+<div class="dos-columnas">
+  <section class="panel-texto"><h5>Texto del cuerpo <small>(resaltado: valores hallados literalmente)</small></h5><pre id="texto">{{ texto|safe }}</pre></section>
+  <section>
+    {% if not e.registro.carreras %}<article>No se extrajo ninguna carrera aprobada.</article>{% endif %}
+    {% for c in e.registro.carreras %}
+    <article>
+      <header><strong>Carrera {{ loop.index }}</strong> · {{ c.articulo or '' }}</header>
+      <table class="registro"><tbody>
+      {% for k in CAMPOS %}<tr data-campo="{{ k }}" class="{% if c[k] is none %}nulo{% endif %}"><th>{{ k }}{% if k in CAMPOS_CRITICOS %} *{% endif %}</th><td>{{ c[k] if c[k] is not none else '∅' }}</td>
+        <td>{% if c.tabla_resumen and k in CAMPOS_TABLA %}<small>tabla: {{ c.tabla_resumen[k] if c.tabla_resumen[k] is not none else '∅' }}</small>{% endif %}</td></tr>{% endfor %}
+      <tr><th>itinerarios</th><td colspan="2">{{ (c.itinerarios or [])|join('; ') or '∅' }}</td></tr>
+      </tbody></table>
+      {% set al = alertas[loop.index0] %}
+      <footer>{% include "_alertas.html" %}</footer>
+    </article>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/resaltar.js"></script>{% endblock %}

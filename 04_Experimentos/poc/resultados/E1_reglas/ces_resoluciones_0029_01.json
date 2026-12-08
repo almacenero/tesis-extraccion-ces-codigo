@@ -1,0 +1,29 @@
+{
+  "codigo_resolucion": "RPC-SO-49-No.750-2025",
+  "fecha": "2025-12-17",
+  "carreras": [
+    {
+      "articulo": "Artículo Único",
+      "tipo_tramite": "ajuste_sustantivo",
+      "institucion": null,
+      "carrera": null,
+      "titulo": null,
+      "nivel": "Tercer Nivel",
+      "tipo_formacion": null,
+      "campo_amplio": null,
+      "campo_especifico": null,
+      "campo_detallado": null,
+      "modalidad": null,
+      "lugar": null,
+      "codigo_carrera": "650713A01-P-0601",
+      "itinerarios": null,
+      "tabla_resumen": null
+    }
+  ],
+  "_meta": {
+    "enfoque": "E1",
+    "documento": "ces_resoluciones_0029_01",
+    "latencia_s": 0.001,
+    "costo_usd": 0.0
+  }
+}

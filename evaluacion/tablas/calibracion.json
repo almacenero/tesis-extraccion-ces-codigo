@@ -1,0 +1,2862 @@
+{
+ "experimento": {
+  "id": "20261113T231901-3896",
+  "nombre": "Calibración · 4 familias · instrucción v2",
+  "creado": "2026-11-13T23:19:01+00:00",
+  "version_codigo": "796b142",
+  "configs": [
+   "E1",
+   "E2:gpt-oss-120b",
+   "E3:gpt-oss-120b",
+   "E2:qwen3-32b",
+   "E3:qwen3-32b",
+   "E2:deepseek-v3-2",
+   "E3:deepseek-v3-2",
+   "E2:nova-2-lite",
+   "E3:nova-2-lite"
+  ],
+  "instruccion": 2,
+  "total": 270,
+  "hechos": 270
+ },
+ "documentos": 30,
+ "patron": {
+  "resoluciones": 30,
+  "articulos": 104
+ },
+ "acuerdo": {
+  "resoluciones": 30,
+  "por_campo": {
+   "tipo_tramite": {
+    "n": 113,
+    "f1": 0.8585365853658536,
+    "exacta": 0.7787610619469026,
+    "kappa": 0.6453232893910861,
+    "kappa_presencia": -0.10218300046446796,
+    "critico": false
+   },
+   "institucion": {
+    "n": 113,
+    "f1": 0.5714285714285714,
+    "exacta": 0.5178571428571429,
+    "kappa": null,
+    "kappa_presencia": -0.014536126549807652,
+    "critico": true
+   },
+   "carrera": {
+    "n": 113,
+    "f1": 0.7676767676767676,
+    "exacta": 0.7169811320754716,
+    "kappa": null,
+    "kappa_presencia": 0.4329749103942653,
+    "critico": true
+   },
+   "titulo": {
+    "n": 113,
+    "f1": 0.6480446927374302,
+    "exacta": 0.58,
+    "kappa": null,
+    "kappa_presencia": 0.4375444418108557,
+    "critico": true
+   },
+   "nivel": {
+    "n": 113,
+    "f1": 0.7608695652173914,
+    "exacta": 0.6666666666666666,
+    "kappa": 0.5297265160523186,
+    "kappa_presencia": 0.2412190082644628,
+    "critico": true
+   },
+   "tipo_formacion": {
+    "n": 113,
+    "f1": 0.9629629629629629,
+    "exacta": 0.9285714285714286,
+    "kappa": 0.9599716613531704,
+    "kappa_presencia": 0.9579456643096389,
+    "critico": false
+   },
+   "campo_amplio": {
+    "n": 113,
+    "f1": 0.5853658536585366,
+    "exacta": 0.5454545454545454,
+    "kappa": null,
+    "kappa_presencia": 0.9107189886752698,
+    "critico": false
+   },
+   "campo_especifico": {
+    "n": 113,
+    "f1": 0.6829268292682927,
+    "exacta": 0.6363636363636364,
+    "kappa": null,
+    "kappa_presencia": 0.9107189886752698,
+    "critico": false
+   },
+   "campo_detallado": {
+    "n": 113,
+    "f1": 0.6829268292682927,
+    "exacta": 0.6363636363636364,
+    "kappa": null,
+    "kappa_presencia": 0.9107189886752698,
+    "critico": false
+   },
+   "modalidad": {
+    "n": 113,
+    "f1": 0.8024691358024691,
+    "exacta": 0.7386363636363636,
+    "kappa": 0.6782619460262442,
+    "kappa_presencia": 0.6948302469135803,
+    "critico": true
+   },
+   "lugar": {
+    "n": 113,
+    "f1": 0.7040816326530612,
+    "exacta": 0.6330275229357798,
+    "kappa": null,
+    "kappa_presencia": 0.15671641791044785,
+    "critico": false
+   },
+   "codigo_carrera": {
+    "n": 113,
+    "f1": 0.5375,
+    "exacta": 0.4095238095238095,
+    "kappa": null,
+    "kappa_presencia": -0.023180007243752295,
+    "critico": false
+   },
+   "itinerarios": {
+    "n": 113,
+    "f1": 1.0,
+    "exacta": 1.0,
+    "kappa": null,
+    "kappa_presencia": 1.0,
+    "critico": false
+   }
+  },
+  "calidad_kappa": 0.4983277591973244,
+  "calidad_n": 30
+ },
+ "calculo": {
+  "filas": [
+   {
+    "config": "E1",
+    "hechos": 30,
+    "errores": 0,
+    "truncadas": 0,
+    "costo_doc": 0.0,
+    "costo_total": 0.0,
+    "validos": 30,
+    "violaciones": {},
+    "latencia": 0.009676666666666667,
+    "tokens_in": null,
+    "tokens_out": null,
+    "por_campo": {
+     "institucion": {
+      "n_vp": 5,
+      "n_fn": 99,
+      "n_error": 0,
+      "n_sustitucion": 0,
+      "n_alucinacion": 0,
+      "n_tn": 19,
+      "precision": 1.0,
+      "recall": 0.04807692307692308,
+      "f1": 0.09174311926605505,
+      "exacta": 0.1951219512195122,
+      "exacta_sin_nulos": 0.04807692307692308,
+      "alucinacion": 0.0,
+      "alucinacion_inventada": 0.0,
+      "emitidos": 5,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "carrera": {
+      "n_vp": 5,
+      "n_fn": 96,
+      "n_error": 0,
+      "n_sustitucion": 0,
+      "n_alucinacion": 0,
+      "n_tn": 22,
+      "precision": 1.0,
+      "recall": 0.04950495049504951,
+      "f1": 0.09433962264150944,
+      "exacta": 0.21951219512195122,
+      "exacta_sin_nulos": 0.04950495049504951,
+      "alucinacion": 0.0,
+      "alucinacion_inventada": 0.0,
+      "emitidos": 5,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "titulo": {
+      "n_vp": 0,
+      "n_fn": 90,
+      "n_error": 3,
+      "n_sustitucion": 0,
+      "n_alucinacion": 3,
+      "n_tn": 27,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "exacta": 0.21951219512195122,
+      "exacta_sin_nulos": 0.0,
+      "alucinacion": 0.5,
+      "alucinacion_inventada": 0.5,
+      "emitidos": 6,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "nivel": {
+      "n_vp": 0,
+      "n_fn": 97,
+      "n_error": 0,
+      "n_sustitucion": 0,
+      "n_alucinacion": 13,
+      "n_tn": 13,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "exacta": 0.10569105691056911,
+      "exacta_sin_nulos": 0.0,
+      "alucinacion": 1.0,
+      "alucinacion_inventada": 1.0,
+      "emitidos": 13,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "modalidad": {
+      "n_vp": 4,
+      "n_fn": 77,
+      "n_error": 0,
+      "n_sustitucion": 0,
+      "n_alucinacion": 3,
+      "n_tn": 39,
+      "precision": 0.5714285714285714,
+      "recall": 0.04938271604938271,
+      "f1": 0.09090909090909091,
+      "exacta": 0.34959349593495936,
+      "exacta_sin_nulos": 0.047619047619047616,
+      "alucinacion": 0.42857142857142855,
+      "alucinacion_inventada": 0.42857142857142855,
+      "emitidos": 7,
+      "umbral": 0.9,
+      "cumple": false
+     }
+    },
+    "f1_critico": 0.05539836656333108,
+    "f1_minimo": 0.0,
+    "alucinacion_maxima": 1.0,
+    "exacta_critica": 0.2178861788617886,
+    "suficiencia": false,
+    "ic": {
+     "institucion": [
+      0.014598540145985401,
+      0.21052631578947367
+     ],
+     "carrera": [
+      0.015037593984962405,
+      0.21782178217821782
+     ],
+     "titulo": [
+      0.0,
+      0.0
+     ],
+     "nivel": [
+      0.0,
+      0.0
+     ],
+     "modalidad": [
+      0.0,
+      0.24242424242424243
+     ],
+     "_media": [
+      0.008011537576754968,
+      0.13302462830552716
+     ]
+    },
+    "propagacion": {
+     "detectada": 1,
+     "falsa_alerta": 4,
+     "enmascarada": 0,
+     "omitida": 11,
+     "pendiente": 3,
+     "sensibilidad": 0.08333333333333333,
+     "precision": 0.2,
+     "kappa": 0.08519767085504128,
+     "reproduccion": false
+    },
+    "por_estrato": {
+     "digital": {
+      "f1_critico": 0.0808080808080808,
+      "f1_minimo": 0.0,
+      "n_documentos": 10,
+      "propagacion": {
+       "detectada": 0,
+       "falsa_alerta": 1,
+       "enmascarada": 0,
+       "omitida": 0,
+       "pendiente": 1,
+       "sensibilidad": null,
+       "precision": 0.0,
+       "kappa": 0.0,
+       "reproduccion": false
+      }
+     },
+     "optico_legible": {
+      "f1_critico": 0.0,
+      "f1_minimo": 0.0,
+      "n_documentos": 5,
+      "propagacion": {
+       "detectada": 0,
+       "falsa_alerta": 0,
+       "enmascarada": 0,
+       "omitida": 0,
+       "pendiente": 0,
+       "sensibilidad": null,
+       "precision": null,
+       "kappa": 1.0,
+       "reproduccion": false
+      }
+     },
+     "optico_degradado": {
+      "f1_critico": 0.07267896517249409,
+      "f1_minimo": 0.0,
+      "n_documentos": 15,
+      "propagacion": {
+       "detectada": 1,
+       "falsa_alerta": 3,
+       "enmascarada": 0,
+       "omitida": 11,
+       "pendiente": 2,
+       "sensibilidad": 0.08333333333333333,
+       "precision": 0.25,
+       "kappa": 0.07499999999999982,
+       "reproduccion": false
+      }
+     }
+    },
+    "f1_ponderado": 0.05854803853869305,
+    "reconstruccion": null,
+    "carreras_emitidas": 24
+   },
+   {
+    "config": "E2:gpt-oss-120b",
+    "hechos": 30,
+    "errores": 0,
+    "truncadas": 0,
+    "costo_doc": 0.0019448649999999998,
+    "costo_total": 0.058345949999999994,
+    "validos": 29,
+    "violaciones": {
+     "valor fuera de lista": 1
+    },
+    "latencia": 8.982666666666667,
+    "tokens_in": 4756.433333333333,
+    "tokens_out": 2052.3333333333335,
+    "por_campo": {
+     "institucion": {
+      "n_vp": 51,
+      "n_fn": 22,
+      "n_error": 18,
+      "n_sustitucion": 13,
+      "n_alucinacion": 20,
+      "n_tn": 0,
+      "precision": 0.5,
+      "recall": 0.49038461538461536,
+      "f1": 0.49514563106796117,
+      "exacta": 0.4112903225806452,
+      "exacta_sin_nulos": 0.4112903225806452,
+      "alucinacion": 0.3235294117647059,
+      "alucinacion_inventada": 0.19607843137254902,
+      "emitidos": 102,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "carrera": {
+      "n_vp": 70,
+      "n_fn": 19,
+      "n_error": 8,
+      "n_sustitucion": 4,
+      "n_alucinacion": 20,
+      "n_tn": 3,
+      "precision": 0.6862745098039216,
+      "recall": 0.693069306930693,
+      "f1": 0.6896551724137931,
+      "exacta": 0.5887096774193549,
+      "exacta_sin_nulos": 0.5785123966942148,
+      "alucinacion": 0.23529411764705882,
+      "alucinacion_inventada": 0.19607843137254902,
+      "emitidos": 102,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "titulo": {
+      "n_vp": 20,
+      "n_fn": 32,
+      "n_error": 25,
+      "n_sustitucion": 16,
+      "n_alucinacion": 19,
+      "n_tn": 12,
+      "precision": 0.25,
+      "recall": 0.21505376344086022,
+      "f1": 0.23121387283236994,
+      "exacta": 0.25806451612903225,
+      "exacta_sin_nulos": 0.17857142857142858,
+      "alucinacion": 0.4375,
+      "alucinacion_inventada": 0.2375,
+      "emitidos": 80,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "nivel": {
+      "n_vp": 11,
+      "n_fn": 33,
+      "n_error": 53,
+      "n_sustitucion": 0,
+      "n_alucinacion": 25,
+      "n_tn": 2,
+      "precision": 0.12359550561797752,
+      "recall": 0.1134020618556701,
+      "f1": 0.11827956989247312,
+      "exacta": 0.10483870967741936,
+      "exacta_sin_nulos": 0.09016393442622951,
+      "alucinacion": 0.2808988764044944,
+      "alucinacion_inventada": 0.2808988764044944,
+      "emitidos": 89,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "modalidad": {
+      "n_vp": 62,
+      "n_fn": 16,
+      "n_error": 3,
+      "n_sustitucion": 0,
+      "n_alucinacion": 16,
+      "n_tn": 27,
+      "precision": 0.7654320987654321,
+      "recall": 0.7654320987654321,
+      "f1": 0.7654320987654321,
+      "exacta": 0.717741935483871,
+      "exacta_sin_nulos": 0.6391752577319587,
+      "alucinacion": 0.19753086419753085,
+      "alucinacion_inventada": 0.19753086419753085,
+      "emitidos": 81,
+      "umbral": 0.9,
+      "cumple": false
+     }
+    },
+    "f1_critico": 0.45994526899440585,
+    "f1_minimo": 0.11827956989247312,
+    "alucinacion_maxima": 0.4375,
+    "exacta_critica": 0.4161290322580645,
+    "suficiencia": false,
+    "ic": {
+     "institucion": [
+      0.31272727272727274,
+      0.7349397590361446
+     ],
+     "carrera": [
+      0.564625850340136,
+      0.8695652173913043
+     ],
+     "titulo": [
+      0.14035087719298245,
+      0.3516483516483517
+     ],
+     "nivel": [
+      0.05,
+      0.25925925925925924
+     ],
+     "modalidad": [
+      0.6107784431137725,
+      0.9009009009009009
+     ],
+     "_media": [
+      0.3625696065394554,
+      0.5910327191822263
+     ]
+    },
+    "propagacion": {
+     "detectada": 1,
+     "falsa_alerta": 0,
+     "enmascarada": 9,
+     "omitida": 2,
+     "pendiente": 3,
+     "sensibilidad": 0.08333333333333333,
+     "precision": 1.0,
+     "kappa": 0.14699932569116703,
+     "reproduccion": false
+    },
+    "por_estrato": {
+     "digital": {
+      "f1_critico": 0.7732504383867368,
+      "f1_minimo": 0.4444444444444444,
+      "n_documentos": 10,
+      "propagacion": {
+       "detectada": 0,
+       "falsa_alerta": 0,
+       "enmascarada": 0,
+       "omitida": 0,
+       "pendiente": 1,
+       "sensibilidad": null,
+       "precision": null,
+       "kappa": 1.0,
+       "reproduccion": false
+      }
+     },
+     "optico_legible": {
+      "f1_critico": 0.39820810065738316,
+      "f1_minimo": 0.046511627906976744,
+      "n_documentos": 5,
+      "propagacion": {
+       "detectada": 0,
+       "falsa_alerta": 0,
+       "enmascarada": 0,
+       "omitida": 0,
+       "pendiente": 0,
+       "sensibilidad": null,
+       "precision": null,
+       "kappa": 1.0,
+       "reproduccion": false
+      }
+     },
+     "optico_degradado": {
+      "f1_critico": 0.3905520951249543,
+      "f1_minimo": 0.06896551724137931,
+      "n_documentos": 15,
+      "propagacion": {
+       "detectada": 1,
+       "falsa_alerta": 0,
+       "enmascarada": 9,
+       "omitida": 2,
+       "pendiente": 2,
+       "sensibilidad": 0.08333333333333333,
+       "precision": 1.0,
+       "kappa": 0.14146341463414633,
+       "reproduccion": false
+      }
+     }
+    },
+    "f1_ponderado": 0.5867119515796174,
+    "reconstruccion": {
+     "emitidos": 704,
+     "reconstruidos": 21,
+     "tasa": 0.029829545454545456
+    },
+    "carreras_emitidas": 102
+   },
+   {
+    "config": "E3:gpt-oss-120b",
+    "hechos": 30,
+    "errores": 0,
+    "truncadas": 0,
+    "costo_doc": 0.0017745849999999997,
+    "costo_total": 0.053237549999999995,
+    "validos": 18,
+    "violaciones": {
+     "valor fuera de lista": 4,
+     "campo extra": 8
+    },
+    "latencia": 7.4046666666666665,
+    "tokens_in": 4400.433333333333,
+    "tokens_out": 1857.5333333333333,
+    "por_campo": {
+     "institucion": {
+      "n_vp": 42,
+      "n_fn": 37,
+      "n_error": 12,
+      "n_sustitucion": 13,
+      "n_alucinacion": 20,
+      "n_tn": 7,
+      "precision": 0.4827586206896552,
+      "recall": 0.40384615384615385,
+      "f1": 0.4397905759162304,
+      "exacta": 0.37404580152671757,
+      "exacta_sin_nulos": 0.3387096774193548,
+      "alucinacion": 0.3793103448275862,
+      "alucinacion_inventada": 0.22988505747126436,
+      "emitidos": 87,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "carrera": {
+      "n_vp": 56,
+      "n_fn": 34,
+      "n_error": 4,
+      "n_sustitucion": 7,
+      "n_alucinacion": 20,
+      "n_tn": 10,
+      "precision": 0.6436781609195402,
+      "recall": 0.5544554455445545,
+      "f1": 0.5957446808510638,
+      "exacta": 0.5038167938931297,
+      "exacta_sin_nulos": 0.4628099173553719,
+      "alucinacion": 0.3103448275862069,
+      "alucinacion_inventada": 0.22988505747126436,
+      "emitidos": 87,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "titulo": {
+      "n_vp": 20,
+      "n_fn": 37,
+      "n_error": 20,
+      "n_sustitucion": 16,
+      "n_alucinacion": 19,
+      "n_tn": 19,
+      "precision": 0.26666666666666666,
+      "recall": 0.21505376344086022,
+      "f1": 0.23809523809523808,
+      "exacta": 0.29770992366412213,
+      "exacta_sin_nulos": 0.17857142857142858,
+      "alucinacion": 0.4666666666666667,
+      "alucinacion_inventada": 0.25333333333333335,
+      "emitidos": 75,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "nivel": {
+      "n_vp": 16,
+      "n_fn": 44,
+      "n_error": 37,
+      "n_sustitucion": 0,
+      "n_alucinacion": 22,
+      "n_tn": 12,
+      "precision": 0.21333333333333335,
+      "recall": 0.16494845360824742,
+      "f1": 0.18604651162790697,
+      "exacta": 0.21374045801526717,
+      "exacta_sin_nulos": 0.13445378151260504,
+      "alucinacion": 0.29333333333333333,
+      "alucinacion_inventada": 0.29333333333333333,
+      "emitidos": 75,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "modalidad": {
+      "n_vp": 45,
+      "n_fn": 33,
+      "n_error": 3,
+      "n_sustitucion": 0,
+      "n_alucinacion": 12,
+      "n_tn": 38,
+      "precision": 0.75,
+      "recall": 0.5555555555555556,
+      "f1": 0.6382978723404256,
+      "exacta": 0.6335877862595419,
+      "exacta_sin_nulos": 0.4838709677419355,
+      "alucinacion": 0.2,
+      "alucinacion_inventada": 0.2,
+      "emitidos": 60,
+      "umbral": 0.9,
+      "cumple": false
+     }
+    },
+    "f1_critico": 0.41959497576617294,
+    "f1_minimo": 0.18604651162790697,
+    "alucinacion_maxima": 0.4666666666666667,
+    "exacta_critica": 0.4045801526717557,
+    "suficiencia": false,
+    "ic": {
+     "institucion": [
+      0.29850746268656714,
+      0.6451612903225806
+     ],
+     "carrera": [
+      0.4552238805970149,
+      0.822429906542056
+     ],
+     "titulo": [
+      0.13414634146341464,
+      0.3684210526315789
+     ],
+     "nivel": [
+      0.06504065040650407,
+      0.4028776978417266
+     ],
+     "modalidad": [
+      0.4293785310734463,
+      0.8433734939759037
+     ],
+     "_media": [
+      0.30738943107911176,
+      0.591155856882828
+     ]
+    },
+    "propagacion": {
+     "detectada": 1,
+     "falsa_alerta": 2,
+     "enmascarada": 4,
+     "omitida": 7,
+     "pendiente": 3,
+     "sensibilidad": 0.08333333333333333,
+     "precision": 0.3333333333333333,
+     "kappa": 0.11354265778623444,
+     "reproduccion": false
+    },
+    "por_estrato": {
+     "digital": {
+      "f1_critico": 0.7427323249813726,
+      "f1_minimo": 0.4827586206896552,
+      "n_documentos": 10,
+      "propagacion": {
+       "detectada": 0,
+       "falsa_alerta": 2,
+       "enmascarada": 0,
+       "omitida": 0,
+       "pendiente": 1,
+       "sensibilidad": null,
+       "precision": 0.0,
+       "kappa": 0.0,
+       "reproduccion": false
+      }
+     },
+     "optico_legible": {
+      "f1_critico": 0.26352092352092354,
+      "f1_minimo": 0.0,
+      "n_documentos": 5,
+      "propagacion": {
+       "detectada": 0,
+       "falsa_alerta": 0,
+       "enmascarada": 0,
+       "omitida": 0,
+       "pendiente": 0,
+       "sensibilidad": null,
+       "precision": null,
+       "kappa": 1.0,
+       "reproduccion": false
+      }
+     },
+     "optico_degradado": {
+      "f1_critico": 0.3712430338967476,
+      "f1_minimo": 0.07476635514018691,
+      "n_documentos": 15,
+      "propagacion": {
+       "detectada": 1,
+       "falsa_alerta": 0,
+       "enmascarada": 4,
+       "omitida": 7,
+       "pendiente": 2,
+       "sensibilidad": 0.08333333333333333,
+       "precision": 1.0,
+       "kappa": 0.14095238095238014,
+       "reproduccion": false
+      }
+     }
+    },
+    "f1_ponderado": 0.5327310241553228,
+    "reconstruccion": {
+     "emitidos": 645,
+     "reconstruidos": 31,
+     "tasa": 0.04806201550387597
+    },
+    "carreras_emitidas": 94
+   },
+   {
+    "config": "E2:qwen3-32b",
+    "hechos": 30,
+    "errores": 0,
+    "truncadas": 0,
+    "costo_doc": 0.001366005,
+    "costo_total": 0.04098015,
+    "validos": 25,
+    "violaciones": {
+     "valor fuera de lista": 3,
+     "campo extra": 2
+    },
+    "latencia": 5.444333333333333,
+    "tokens_in": 5399.633333333333,
+    "tokens_out": 926.7666666666667,
+    "por_campo": {
+     "institucion": {
+      "n_vp": 60,
+      "n_fn": 10,
+      "n_error": 15,
+      "n_sustitucion": 19,
+      "n_alucinacion": 6,
+      "n_tn": 0,
+      "precision": 0.6,
+      "recall": 0.5769230769230769,
+      "f1": 0.5882352941176471,
+      "exacta": 0.5454545454545454,
+      "exacta_sin_nulos": 0.5454545454545454,
+      "alucinacion": 0.25,
+      "alucinacion_inventada": 0.06,
+      "emitidos": 100,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "carrera": {
+      "n_vp": 75,
+      "n_fn": 7,
+      "n_error": 9,
+      "n_sustitucion": 10,
+      "n_alucinacion": 6,
+      "n_tn": 3,
+      "precision": 0.75,
+      "recall": 0.7425742574257426,
+      "f1": 0.746268656716418,
+      "exacta": 0.7090909090909091,
+      "exacta_sin_nulos": 0.7009345794392523,
+      "alucinacion": 0.16,
+      "alucinacion_inventada": 0.06,
+      "emitidos": 100,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "titulo": {
+      "n_vp": 51,
+      "n_fn": 7,
+      "n_error": 1,
+      "n_sustitucion": 34,
+      "n_alucinacion": 10,
+      "n_tn": 7,
+      "precision": 0.53125,
+      "recall": 0.5483870967741935,
+      "f1": 0.5396825396825397,
+      "exacta": 0.5272727272727272,
+      "exacta_sin_nulos": 0.49514563106796117,
+      "alucinacion": 0.4583333333333333,
+      "alucinacion_inventada": 0.10416666666666667,
+      "emitidos": 96,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "nivel": {
+      "n_vp": 78,
+      "n_fn": 9,
+      "n_error": 7,
+      "n_sustitucion": 3,
+      "n_alucinacion": 12,
+      "n_tn": 1,
+      "precision": 0.78,
+      "recall": 0.8041237113402062,
+      "f1": 0.7918781725888325,
+      "exacta": 0.7181818181818181,
+      "exacta_sin_nulos": 0.7155963302752294,
+      "alucinacion": 0.15,
+      "alucinacion_inventada": 0.12,
+      "emitidos": 100,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "modalidad": {
+      "n_vp": 67,
+      "n_fn": 5,
+      "n_error": 4,
+      "n_sustitucion": 5,
+      "n_alucinacion": 14,
+      "n_tn": 15,
+      "precision": 0.7444444444444445,
+      "recall": 0.8271604938271605,
+      "f1": 0.783625730994152,
+      "exacta": 0.7454545454545455,
+      "exacta_sin_nulos": 0.7052631578947368,
+      "alucinacion": 0.2111111111111111,
+      "alucinacion_inventada": 0.15555555555555556,
+      "emitidos": 90,
+      "umbral": 0.9,
+      "cumple": false
+     }
+    },
+    "f1_critico": 0.6899380788199179,
+    "f1_minimo": 0.5396825396825397,
+    "alucinacion_maxima": 0.4583333333333333,
+    "exacta_critica": 0.649090909090909,
+    "suficiencia": false,
+    "ic": {
+     "institucion": [
+      0.39823008849557523,
+      0.7916666666666666
+     ],
+     "carrera": [
+      0.6203208556149733,
+      0.9162011173184358
+     ],
+     "titulo": [
+      0.3627906976744186,
+      0.7333333333333333
+     ],
+     "nivel": [
+      0.6577181208053692,
+      0.8974358974358975
+     ],
+     "modalidad": [
+      0.6197183098591549,
+      0.9192546583850931
+     ],
+     "_media": [
+      0.5592252782908201,
+      0.821428687024437
+     ]
+    },
+    "propagacion": {
+     "detectada": 2,
+     "falsa_alerta": 20,
+     "enmascarada": 9,
+     "omitida": 1,
+     "pendiente": 3,
+     "sensibilidad": 0.16666666666666666,
+     "precision": 0.09090909090909091,
+     "kappa": 0.05577689243027903,
+     "reproduccion": false
+    },
+    "por_estrato": {
+     "digital": {
+      "f1_critico": 0.8867144906743185,
+      "f1_minimo": 0.8,
+      "n_documentos": 10,
+      "propagacion": {
+       "detectada": 0,
+       "falsa_alerta": 8,
+       "enmascarada": 0,
+       "omitida": 0,
+       "pendiente": 1,
+       "sensibilidad": null,
+       "precision": 0.0,
+       "kappa": 0.0,
+       "reproduccion": false
+      }
+     },
+     "optico_legible": {
+      "f1_critico": 0.7491843971631206,
+      "f1_minimo": 0.6382978723404256,
+      "n_documentos": 5,
+      "propagacion": {
+       "detectada": 0,
+       "falsa_alerta": 9,
+       "enmascarada": 0,
+       "omitida": 0,
+       "pendiente": 0,
+       "sensibilidad": null,
+       "precision": 0.0,
+       "kappa": 0.0,
+       "reproduccion": false
+      }
+     },
+     "optico_degradado": {
+      "f1_critico": 0.5978846862098269,
+      "f1_minimo": 0.3826086956521739,
+      "n_documentos": 15,
+      "propagacion": {
+       "detectada": 2,
+       "falsa_alerta": 3,
+       "enmascarada": 9,
+       "omitida": 1,
+       "pendiente": 2,
+       "sensibilidad": 0.16666666666666666,
+       "precision": 0.4,
+       "kappa": 0.18952618453865344,
+       "reproduccion": false
+      }
+     }
+    },
+    "f1_ponderado": 0.782485051849948,
+    "reconstruccion": {
+     "emitidos": 814,
+     "reconstruidos": 78,
+     "tasa": 0.09582309582309582
+    },
+    "carreras_emitidas": 100
+   },
+   {
+    "config": "E3:qwen3-32b",
+    "hechos": 30,
+    "errores": 0,
+    "truncadas": 0,
+    "costo_doc": 0.0013949549999999998,
+    "costo_total": 0.041848649999999994,
+    "validos": 30,
+    "violaciones": {},
+    "latencia": 6.348333333333333,
+    "tokens_in": 5510.633333333333,
+    "tokens_out": 947.2666666666667,
+    "por_campo": {
+     "institucion": {
+      "n_vp": 58,
+      "n_fn": 13,
+      "n_error": 15,
+      "n_sustitucion": 18,
+      "n_alucinacion": 10,
+      "n_tn": 0,
+      "precision": 0.5742574257425742,
+      "recall": 0.5576923076923077,
+      "f1": 0.5658536585365853,
+      "exacta": 0.5087719298245614,
+      "exacta_sin_nulos": 0.5087719298245614,
+      "alucinacion": 0.27722772277227725,
+      "alucinacion_inventada": 0.09900990099009901,
+      "emitidos": 101,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "carrera": {
+      "n_vp": 74,
+      "n_fn": 10,
+      "n_error": 8,
+      "n_sustitucion": 9,
+      "n_alucinacion": 10,
+      "n_tn": 3,
+      "precision": 0.7326732673267327,
+      "recall": 0.7326732673267327,
+      "f1": 0.7326732673267327,
+      "exacta": 0.6754385964912281,
+      "exacta_sin_nulos": 0.6666666666666666,
+      "alucinacion": 0.18811881188118812,
+      "alucinacion_inventada": 0.09900990099009901,
+      "emitidos": 101,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "titulo": {
+      "n_vp": 50,
+      "n_fn": 9,
+      "n_error": 3,
+      "n_sustitucion": 31,
+      "n_alucinacion": 15,
+      "n_tn": 6,
+      "precision": 0.5050505050505051,
+      "recall": 0.5376344086021505,
+      "f1": 0.5208333333333334,
+      "exacta": 0.49122807017543857,
+      "exacta_sin_nulos": 0.46296296296296297,
+      "alucinacion": 0.46464646464646464,
+      "alucinacion_inventada": 0.15151515151515152,
+      "emitidos": 99,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "nivel": {
+      "n_vp": 73,
+      "n_fn": 13,
+      "n_error": 9,
+      "n_sustitucion": 2,
+      "n_alucinacion": 16,
+      "n_tn": 1,
+      "precision": 0.73,
+      "recall": 0.7525773195876289,
+      "f1": 0.7411167512690355,
+      "exacta": 0.6491228070175439,
+      "exacta_sin_nulos": 0.6460176991150443,
+      "alucinacion": 0.18,
+      "alucinacion_inventada": 0.16,
+      "emitidos": 100,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "modalidad": {
+      "n_vp": 65,
+      "n_fn": 7,
+      "n_error": 4,
+      "n_sustitucion": 5,
+      "n_alucinacion": 20,
+      "n_tn": 13,
+      "precision": 0.6914893617021277,
+      "recall": 0.8024691358024691,
+      "f1": 0.7428571428571429,
+      "exacta": 0.6842105263157895,
+      "exacta_sin_nulos": 0.6435643564356436,
+      "alucinacion": 0.26595744680851063,
+      "alucinacion_inventada": 0.2127659574468085,
+      "emitidos": 94,
+      "umbral": 0.9,
+      "cumple": false
+     }
+    },
+    "f1_critico": 0.6606668306645659,
+    "f1_minimo": 0.5208333333333334,
+    "alucinacion_maxima": 0.46464646464646464,
+    "exacta_critica": 0.6017543859649124,
+    "suficiencia": false,
+    "ic": {
+     "institucion": [
+      0.36363636363636365,
+      0.7916666666666666
+     ],
+     "carrera": [
+      0.5801526717557252,
+      0.935251798561151
+     ],
+     "titulo": [
+      0.35537190082644626,
+      0.7303370786516854
+     ],
+     "nivel": [
+      0.5977011494252874,
+      0.8507462686567164
+     ],
+     "modalidad": [
+      0.6,
+      0.8717948717948718
+     ],
+     "_media": [
+      0.536745069623841,
+      0.8067582559447238
+     ]
+    },
+    "propagacion": {
+     "detectada": 3,
+     "falsa_alerta": 39,
+     "enmascarada": 8,
+     "omitida": 1,
+     "pendiente": 10,
+     "sensibilidad": 0.25,
+     "precision": 0.07142857142857142,
+     "kappa": 0.042640990371389256,
+     "reproduccion": false
+    },
+    "por_estrato": {
+     "digital": {
+      "f1_critico": 0.8139698025551685,
+      "f1_minimo": 0.64,
+      "n_documentos": 10,
+      "propagacion": {
+       "detectada": 0,
+       "falsa_alerta": 3,
+       "enmascarada": 0,
+       "omitida": 0,
+       "pendiente": 8,
+       "sensibilidad": null,
+       "precision": 0.0,
+       "kappa": 0.0,
+       "reproduccion": false
+      }
+     },
+     "optico_legible": {
+      "f1_critico": 0.7956686930091186,
+      "f1_minimo": 0.6808510638297872,
+      "n_documentos": 5,
+      "propagacion": {
+       "detectada": 0,
+       "falsa_alerta": 17,
+       "enmascarada": 0,
+       "omitida": 0,
+       "pendiente": 0,
+       "sensibilidad": null,
+       "precision": 0.0,
+       "kappa": 0.0,
+       "reproduccion": false
+      }
+     },
+     "optico_degradado": {
+      "f1_critico": 0.5495459711530575,
+      "f1_minimo": 0.3486238532110092,
+      "n_documentos": 15,
+      "propagacion": {
+       "detectada": 3,
+       "falsa_alerta": 19,
+       "enmascarada": 8,
+       "omitida": 1,
+       "pendiente": 2,
+       "sensibilidad": 0.25,
+       "precision": 0.13636363636363635,
+       "kappa": 0.08206686930091234,
+       "reproduccion": false
+      }
+     }
+    },
+    "f1_ponderado": 0.7455785663810133,
+    "reconstruccion": {
+     "emitidos": 949,
+     "reconstruidos": 82,
+     "tasa": 0.08640674394099052
+    },
+    "carreras_emitidas": 101
+   },
+   {
+    "config": "E2:deepseek-v3-2",
+    "hechos": 30,
+    "errores": 0,
+    "truncadas": 0,
+    "costo_doc": 0.004959341333333334,
+    "costo_total": 0.14878024,
+    "validos": 30,
+    "violaciones": {},
+    "latencia": 23.378,
+    "tokens_in": 5175.4,
+    "tokens_out": 946.2666666666667,
+    "por_campo": {
+     "institucion": {
+      "n_vp": 71,
+      "n_fn": 9,
+      "n_error": 7,
+      "n_sustitucion": 17,
+      "n_alucinacion": 6,
+      "n_tn": 0,
+      "precision": 0.7029702970297029,
+      "recall": 0.6826923076923077,
+      "f1": 0.6926829268292682,
+      "exacta": 0.6454545454545455,
+      "exacta_sin_nulos": 0.6454545454545455,
+      "alucinacion": 0.22772277227722773,
+      "alucinacion_inventada": 0.0594059405940594,
+      "emitidos": 101,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "carrera": {
+      "n_vp": 83,
+      "n_fn": 6,
+      "n_error": 5,
+      "n_sustitucion": 7,
+      "n_alucinacion": 6,
+      "n_tn": 3,
+      "precision": 0.8217821782178217,
+      "recall": 0.8217821782178217,
+      "f1": 0.8217821782178217,
+      "exacta": 0.7818181818181819,
+      "exacta_sin_nulos": 0.7757009345794392,
+      "alucinacion": 0.12871287128712872,
+      "alucinacion_inventada": 0.0594059405940594,
+      "emitidos": 101,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "titulo": {
+      "n_vp": 70,
+      "n_fn": 6,
+      "n_error": 1,
+      "n_sustitucion": 16,
+      "n_alucinacion": 8,
+      "n_tn": 9,
+      "precision": 0.7368421052631579,
+      "recall": 0.7526881720430108,
+      "f1": 0.7446808510638298,
+      "exacta": 0.7181818181818181,
+      "exacta_sin_nulos": 0.693069306930693,
+      "alucinacion": 0.25263157894736843,
+      "alucinacion_inventada": 0.08421052631578947,
+      "emitidos": 95,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "nivel": {
+      "n_vp": 78,
+      "n_fn": 14,
+      "n_error": 2,
+      "n_sustitucion": 3,
+      "n_alucinacion": 2,
+      "n_tn": 11,
+      "precision": 0.9176470588235294,
+      "recall": 0.8041237113402062,
+      "f1": 0.8571428571428571,
+      "exacta": 0.8090909090909091,
+      "exacta_sin_nulos": 0.7878787878787878,
+      "alucinacion": 0.058823529411764705,
+      "alucinacion_inventada": 0.023529411764705882,
+      "emitidos": 85,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "modalidad": {
+      "n_vp": 73,
+      "n_fn": 4,
+      "n_error": 1,
+      "n_sustitucion": 3,
+      "n_alucinacion": 7,
+      "n_tn": 22,
+      "precision": 0.8690476190476191,
+      "recall": 0.9012345679012346,
+      "f1": 0.8848484848484849,
+      "exacta": 0.8636363636363636,
+      "exacta_sin_nulos": 0.8295454545454546,
+      "alucinacion": 0.11904761904761904,
+      "alucinacion_inventada": 0.08333333333333333,
+      "emitidos": 84,
+      "umbral": 0.9,
+      "cumple": false
+     }
+    },
+    "f1_critico": 0.8002274596204524,
+    "f1_minimo": 0.6926829268292682,
+    "alucinacion_maxima": 0.25263157894736843,
+    "exacta_critica": 0.7636363636363637,
+    "suficiencia": false,
+    "ic": {
+     "institucion": [
+      0.58,
+      0.8111111111111111
+     ],
+     "carrera": [
+      0.6850393700787402,
+      0.9465648854961832
+     ],
+     "titulo": [
+      0.5869565217391305,
+      0.8857142857142857
+     ],
+     "nivel": [
+      0.7272727272727273,
+      0.9351851851851852
+     ],
+     "modalidad": [
+      0.7254901960784313,
+      0.963855421686747
+     ],
+     "_media": [
+      0.6962405184901349,
+      0.8829402505720616
+     ]
+    },
+    "propagacion": {
+     "detectada": 6,
+     "falsa_alerta": 7,
+     "enmascarada": 5,
+     "omitida": 1,
+     "pendiente": 3,
+     "sensibilidad": 0.5,
+     "precision": 0.46153846153846156,
+     "kappa": 0.4471445929526122,
+     "reproduccion": false
+    },
+    "por_estrato": {
+     "digital": {
+      "f1_critico": 0.8967806583660242,
+      "f1_minimo": 0.8461538461538461,
+      "n_documentos": 10,
+      "propagacion": {
+       "detectada": 0,
+       "falsa_alerta": 2,
+       "enmascarada": 0,
+       "omitida": 0,
+       "pendiente": 1,
+       "sensibilidad": null,
+       "precision": 0.0,
+       "kappa": 0.0,
+       "reproduccion": false
+      }
+     },
+     "optico_legible": {
+      "f1_critico": 0.8148431119707716,
+      "f1_minimo": 0.7659574468085106,
+      "n_documentos": 5,
+      "propagacion": {
+       "detectada": 0,
+       "falsa_alerta": 5,
+       "enmascarada": 0,
+       "omitida": 0,
+       "pendiente": 0,
+       "sensibilidad": null,
+       "precision": 0.0,
+       "kappa": 0.0,
+       "reproduccion": false
+      }
+     },
+     "optico_degradado": {
+      "f1_critico": 0.7609226795252203,
+      "f1_minimo": 0.5689655172413793,
+      "n_documentos": 15,
+      "propagacion": {
+       "detectada": 6,
+       "falsa_alerta": 0,
+       "enmascarada": 5,
+       "omitida": 1,
+       "pendiente": 2,
+       "sensibilidad": 0.5,
+       "precision": 1.0,
+       "kappa": 0.6424242424242427,
+       "reproduccion": false
+      }
+     }
+    },
+    "f1_ponderado": 0.84342144720212,
+    "reconstruccion": {
+     "emitidos": 742,
+     "reconstruidos": 48,
+     "tasa": 0.0646900269541779
+    },
+    "carreras_emitidas": 101
+   },
+   {
+    "config": "E3:deepseek-v3-2",
+    "hechos": 30,
+    "errores": 0,
+    "truncadas": 0,
+    "costo_doc": 0.003991721333333333,
+    "costo_total": 0.11975163999999999,
+    "validos": 30,
+    "violaciones": {},
+    "latencia": 8.283666666666667,
+    "tokens_in": 5450.4,
+    "tokens_out": 331.06666666666666,
+    "por_campo": {
+     "institucion": {
+      "n_vp": 28,
+      "n_fn": 71,
+      "n_error": 5,
+      "n_sustitucion": 0,
+      "n_alucinacion": 1,
+      "n_tn": 0,
+      "precision": 0.8235294117647058,
+      "recall": 0.2692307692307692,
+      "f1": 0.4057971014492754,
+      "exacta": 0.26666666666666666,
+      "exacta_sin_nulos": 0.26666666666666666,
+      "alucinacion": 0.029411764705882353,
+      "alucinacion_inventada": 0.029411764705882353,
+      "emitidos": 34,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "carrera": {
+      "n_vp": 33,
+      "n_fn": 68,
+      "n_error": 0,
+      "n_sustitucion": 0,
+      "n_alucinacion": 1,
+      "n_tn": 3,
+      "precision": 0.9705882352941176,
+      "recall": 0.32673267326732675,
+      "f1": 0.4888888888888889,
+      "exacta": 0.34285714285714286,
+      "exacta_sin_nulos": 0.3235294117647059,
+      "alucinacion": 0.029411764705882353,
+      "alucinacion_inventada": 0.029411764705882353,
+      "emitidos": 34,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "titulo": {
+      "n_vp": 27,
+      "n_fn": 64,
+      "n_error": 1,
+      "n_sustitucion": 1,
+      "n_alucinacion": 2,
+      "n_tn": 10,
+      "precision": 0.8709677419354839,
+      "recall": 0.2903225806451613,
+      "f1": 0.43548387096774194,
+      "exacta": 0.3523809523809524,
+      "exacta_sin_nulos": 0.28421052631578947,
+      "alucinacion": 0.0967741935483871,
+      "alucinacion_inventada": 0.06451612903225806,
+      "emitidos": 31,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "nivel": {
+      "n_vp": 26,
+      "n_fn": 68,
+      "n_error": 1,
+      "n_sustitucion": 2,
+      "n_alucinacion": 0,
+      "n_tn": 8,
+      "precision": 0.896551724137931,
+      "recall": 0.26804123711340205,
+      "f1": 0.4126984126984127,
+      "exacta": 0.3238095238095238,
+      "exacta_sin_nulos": 0.26804123711340205,
+      "alucinacion": 0.06896551724137931,
+      "alucinacion_inventada": 0.0,
+      "emitidos": 29,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "modalidad": {
+      "n_vp": 25,
+      "n_fn": 56,
+      "n_error": 0,
+      "n_sustitucion": 0,
+      "n_alucinacion": 1,
+      "n_tn": 23,
+      "precision": 0.9615384615384616,
+      "recall": 0.30864197530864196,
+      "f1": 0.4672897196261682,
+      "exacta": 0.45714285714285713,
+      "exacta_sin_nulos": 0.3048780487804878,
+      "alucinacion": 0.038461538461538464,
+      "alucinacion_inventada": 0.038461538461538464,
+      "emitidos": 26,
+      "umbral": 0.9,
+      "cumple": false
+     }
+    },
+    "f1_critico": 0.4420315987260974,
+    "f1_minimo": 0.4057971014492754,
+    "alucinacion_maxima": 0.0967741935483871,
+    "exacta_critica": 0.3485714285714286,
+    "suficiencia": false,
+    "ic": {
+     "institucion": [
+      0.22549019607843138,
+      0.6386554621848739
+     ],
+     "carrera": [
+      0.28368794326241137,
+      0.7543859649122807
+     ],
+     "titulo": [
+      0.2251655629139073,
+      0.7142857142857143
+     ],
+     "nivel": [
+      0.21487603305785125,
+      0.6915887850467289
+     ],
+     "modalidad": [
+      0.2289156626506024,
+      0.8
+     ],
+     "_media": [
+      0.24519489585249615,
+      0.7135182932997673
+     ]
+    },
+    "propagacion": {
+     "detectada": 2,
+     "falsa_alerta": 5,
+     "enmascarada": 6,
+     "omitida": 4,
+     "pendiente": 3,
+     "sensibilidad": 0.16666666666666666,
+     "precision": 0.2857142857142857,
+     "kappa": 0.17362270450751233,
+     "reproduccion": false
+    },
+    "por_estrato": {
+     "digital": {
+      "f1_critico": 0.7978352490421455,
+      "f1_minimo": 0.7586206896551724,
+      "n_documentos": 10,
+      "propagacion": {
+       "detectada": 0,
+       "falsa_alerta": 0,
+       "enmascarada": 0,
+       "omitida": 0,
+       "pendiente": 1,
+       "sensibilidad": null,
+       "precision": null,
+       "kappa": 1.0,
+       "reproduccion": false
+      }
+     },
+     "optico_legible": {
+      "f1_critico": 0.4144061302681992,
+      "f1_minimo": 0.4,
+      "n_documentos": 5,
+      "propagacion": {
+       "detectada": 0,
+       "falsa_alerta": 5,
+       "enmascarada": 0,
+       "omitida": 0,
+       "pendiente": 0,
+       "sensibilidad": null,
+       "precision": 0.0,
+       "kappa": 0.0,
+       "reproduccion": false
+      }
+     },
+     "optico_degradado": {
+      "f1_critico": 0.3106742475052334,
+      "f1_minimo": 0.2222222222222222,
+      "n_documentos": 15,
+      "propagacion": {
+       "detectada": 2,
+       "falsa_alerta": 0,
+       "enmascarada": 6,
+       "omitida": 4,
+       "pendiente": 2,
+       "sensibilidad": 0.16666666666666666,
+       "precision": 1.0,
+       "kappa": 0.26315789473684187,
+       "reproduccion": false
+      }
+     }
+    },
+    "f1_ponderado": 0.5839876980852695,
+    "reconstruccion": {
+     "emitidos": 302,
+     "reconstruidos": 6,
+     "tasa": 0.019867549668874173
+    },
+    "carreras_emitidas": 34
+   },
+   {
+    "config": "E2:nova-2-lite",
+    "hechos": 30,
+    "errores": 0,
+    "truncadas": 0,
+    "costo_doc": 0.0041694033333333335,
+    "costo_total": 0.1250821,
+    "validos": 30,
+    "violaciones": {},
+    "latencia": 3.8466666666666667,
+    "tokens_in": 4803.166666666667,
+    "tokens_out": 939.7666666666667,
+    "por_campo": {
+     "institucion": {
+      "n_vp": 58,
+      "n_fn": 9,
+      "n_error": 12,
+      "n_sustitucion": 25,
+      "n_alucinacion": 7,
+      "n_tn": 0,
+      "precision": 0.5686274509803921,
+      "recall": 0.5576923076923077,
+      "f1": 0.5631067961165048,
+      "exacta": 0.5225225225225225,
+      "exacta_sin_nulos": 0.5225225225225225,
+      "alucinacion": 0.3137254901960784,
+      "alucinacion_inventada": 0.06862745098039216,
+      "emitidos": 102,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "carrera": {
+      "n_vp": 77,
+      "n_fn": 6,
+      "n_error": 8,
+      "n_sustitucion": 10,
+      "n_alucinacion": 6,
+      "n_tn": 4,
+      "precision": 0.7623762376237624,
+      "recall": 0.7623762376237624,
+      "f1": 0.7623762376237624,
+      "exacta": 0.7297297297297297,
+      "exacta_sin_nulos": 0.719626168224299,
+      "alucinacion": 0.15841584158415842,
+      "alucinacion_inventada": 0.0594059405940594,
+      "emitidos": 101,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "titulo": {
+      "n_vp": 49,
+      "n_fn": 8,
+      "n_error": 2,
+      "n_sustitucion": 34,
+      "n_alucinacion": 7,
+      "n_tn": 11,
+      "precision": 0.532608695652174,
+      "recall": 0.5268817204301075,
+      "f1": 0.5297297297297298,
+      "exacta": 0.5405405405405406,
+      "exacta_sin_nulos": 0.49,
+      "alucinacion": 0.44565217391304346,
+      "alucinacion_inventada": 0.07608695652173914,
+      "emitidos": 92,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "nivel": {
+      "n_vp": 71,
+      "n_fn": 15,
+      "n_error": 8,
+      "n_sustitucion": 3,
+      "n_alucinacion": 6,
+      "n_tn": 8,
+      "precision": 0.8068181818181818,
+      "recall": 0.7319587628865979,
+      "f1": 0.7675675675675676,
+      "exacta": 0.7117117117117117,
+      "exacta_sin_nulos": 0.6893203883495146,
+      "alucinacion": 0.10227272727272728,
+      "alucinacion_inventada": 0.06818181818181818,
+      "emitidos": 88,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "modalidad": {
+      "n_vp": 67,
+      "n_fn": 5,
+      "n_error": 4,
+      "n_sustitucion": 5,
+      "n_alucinacion": 11,
+      "n_tn": 19,
+      "precision": 0.7701149425287356,
+      "recall": 0.8271604938271605,
+      "f1": 0.7976190476190477,
+      "exacta": 0.7747747747747747,
+      "exacta_sin_nulos": 0.7282608695652174,
+      "alucinacion": 0.1839080459770115,
+      "alucinacion_inventada": 0.12643678160919541,
+      "emitidos": 87,
+      "umbral": 0.9,
+      "cumple": false
+     }
+    },
+    "f1_critico": 0.6840798757313225,
+    "f1_minimo": 0.5297297297297298,
+    "alucinacion_maxima": 0.44565217391304346,
+    "exacta_critica": 0.6558558558558558,
+    "suficiencia": false,
+    "ic": {
+     "institucion": [
+      0.38333333333333336,
+      0.7714285714285715
+     ],
+     "carrera": [
+      0.63003663003663,
+      0.9466666666666667
+     ],
+     "titulo": [
+      0.344,
+      0.7310344827586207
+     ],
+     "nivel": [
+      0.5984251968503937,
+      0.8870967741935484
+     ],
+     "modalidad": [
+      0.6206896551724138,
+      0.9504950495049505
+     ],
+     "_media": [
+      0.5463109515965996,
+      0.8271768226734888
+     ]
+    },
+    "propagacion": {
+     "detectada": 5,
+     "falsa_alerta": 20,
+     "enmascarada": 6,
+     "omitida": 1,
+     "pendiente": 3,
+     "sensibilidad": 0.4166666666666667,
+     "precision": 0.2,
+     "kappa": 0.21133396150222117,
+     "reproduccion": false
+    },
+    "por_estrato": {
+     "digital": {
+      "f1_critico": 0.8750923872875092,
+      "f1_minimo": 0.6363636363636364,
+      "n_documentos": 10,
+      "propagacion": {
+       "detectada": 0,
+       "falsa_alerta": 2,
+       "enmascarada": 0,
+       "omitida": 0,
+       "pendiente": 1,
+       "sensibilidad": null,
+       "precision": 0.0,
+       "kappa": 0.0,
+       "reproduccion": false
+      }
+     },
+     "optico_legible": {
+      "f1_critico": 0.8039479427365321,
+      "f1_minimo": 0.75,
+      "n_documentos": 5,
+      "propagacion": {
+       "detectada": 0,
+       "falsa_alerta": 7,
+       "enmascarada": 0,
+       "omitida": 0,
+       "pendiente": 0,
+       "sensibilidad": null,
+       "precision": 0.0,
+       "kappa": 0.0,
+       "reproduccion": false
+      }
+     },
+     "optico_degradado": {
+      "f1_critico": 0.5749798761352258,
+      "f1_minimo": 0.3418803418803419,
+      "n_documentos": 15,
+      "propagacion": {
+       "detectada": 5,
+       "falsa_alerta": 11,
+       "enmascarada": 6,
+       "omitida": 1,
+       "pendiente": 2,
+       "sensibilidad": 0.4166666666666667,
+       "precision": 0.3125,
+       "kappa": 0.27862595419847297,
+       "reproduccion": false
+      }
+     }
+    },
+    "f1_ponderado": 0.7848168699160232,
+    "reconstruccion": {
+     "emitidos": 747,
+     "reconstruidos": 69,
+     "tasa": 0.09236947791164658
+    },
+    "carreras_emitidas": 102
+   },
+   {
+    "config": "E3:nova-2-lite",
+    "hechos": 30,
+    "errores": 2,
+    "truncadas": 0,
+    "costo_doc": 0.004080798333333333,
+    "costo_total": 0.12242395,
+    "validos": 27,
+    "violaciones": {
+     "tipo incorrecto": 2,
+     "campo extra": 1
+    },
+    "latencia": 4.071,
+    "tokens_in": 5716.607142857143,
+    "tokens_out": 903.9285714285714,
+    "por_campo": {
+     "institucion": {
+      "n_vp": 38,
+      "n_fn": 43,
+      "n_error": 14,
+      "n_sustitucion": 9,
+      "n_alucinacion": 6,
+      "n_tn": 0,
+      "precision": 0.5671641791044776,
+      "recall": 0.36538461538461536,
+      "f1": 0.4444444444444444,
+      "exacta": 0.34545454545454546,
+      "exacta_sin_nulos": 0.34545454545454546,
+      "alucinacion": 0.22388059701492538,
+      "alucinacion_inventada": 0.08955223880597014,
+      "emitidos": 67,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "carrera": {
+      "n_vp": 52,
+      "n_fn": 40,
+      "n_error": 5,
+      "n_sustitucion": 4,
+      "n_alucinacion": 6,
+      "n_tn": 3,
+      "precision": 0.7761194029850746,
+      "recall": 0.5148514851485149,
+      "f1": 0.6190476190476191,
+      "exacta": 0.5,
+      "exacta_sin_nulos": 0.48598130841121495,
+      "alucinacion": 0.14925373134328357,
+      "alucinacion_inventada": 0.08955223880597014,
+      "emitidos": 67,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "titulo": {
+      "n_vp": 28,
+      "n_fn": 40,
+      "n_error": 3,
+      "n_sustitucion": 22,
+      "n_alucinacion": 9,
+      "n_tn": 8,
+      "precision": 0.45161290322580644,
+      "recall": 0.3010752688172043,
+      "f1": 0.36129032258064514,
+      "exacta": 0.32727272727272727,
+      "exacta_sin_nulos": 0.27450980392156865,
+      "alucinacion": 0.5,
+      "alucinacion_inventada": 0.14516129032258066,
+      "emitidos": 62,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "nivel": {
+      "n_vp": 38,
+      "n_fn": 42,
+      "n_error": 16,
+      "n_sustitucion": 1,
+      "n_alucinacion": 11,
+      "n_tn": 2,
+      "precision": 0.5757575757575758,
+      "recall": 0.3917525773195876,
+      "f1": 0.4662576687116564,
+      "exacta": 0.36363636363636365,
+      "exacta_sin_nulos": 0.35185185185185186,
+      "alucinacion": 0.18181818181818182,
+      "alucinacion_inventada": 0.16666666666666666,
+      "emitidos": 66,
+      "umbral": 0.9,
+      "cumple": false
+     },
+     "modalidad": {
+      "n_vp": 28,
+      "n_fn": 53,
+      "n_error": 0,
+      "n_sustitucion": 0,
+      "n_alucinacion": 6,
+      "n_tn": 23,
+      "precision": 0.8235294117647058,
+      "recall": 0.345679012345679,
+      "f1": 0.48695652173913045,
+      "exacta": 0.4636363636363636,
+      "exacta_sin_nulos": 0.3218390804597701,
+      "alucinacion": 0.17647058823529413,
+      "alucinacion_inventada": 0.17647058823529413,
+      "emitidos": 34,
+      "umbral": 0.9,
+      "cumple": false
+     }
+    },
+    "f1_critico": 0.4755993153046991,
+    "f1_minimo": 0.36129032258064514,
+    "alucinacion_maxima": 0.5,
+    "exacta_critica": 0.4,
+    "suficiencia": false,
+    "ic": {
+     "institucion": [
+      0.2796610169491525,
+      0.7
+     ],
+     "carrera": [
+      0.4474885844748858,
+      0.8181818181818182
+     ],
+     "titulo": [
+      0.19047619047619047,
+      0.6101694915254238
+     ],
+     "nivel": [
+      0.2702702702702703,
+      0.6296296296296297
+     ],
+     "modalidad": [
+      0.2518518518518518,
+      0.8055555555555556
+     ],
+     "_media": [
+      0.3294626770356609,
+      0.6787826778805712
+     ]
+    },
+    "propagacion": {
+     "detectada": 4,
+     "falsa_alerta": 15,
+     "enmascarada": 7,
+     "omitida": 1,
+     "pendiente": 4,
+     "sensibilidad": 0.3333333333333333,
+     "precision": 0.21052631578947367,
+     "kappa": 0.20566826699705762,
+     "reproduccion": false
+    },
+    "por_estrato": {
+     "digital": {
+      "f1_critico": 0.8772314247206643,
+      "f1_minimo": 0.7058823529411765,
+      "n_documentos": 10,
+      "propagacion": {
+       "detectada": 0,
+       "falsa_alerta": 2,
+       "enmascarada": 0,
+       "omitida": 0,
+       "pendiente": 2,
+       "sensibilidad": null,
+       "precision": 0.0,
+       "kappa": 0.0,
+       "reproduccion": false
+      }
+     },
+     "optico_legible": {
+      "f1_critico": 0.33710189452124933,
+      "f1_minimo": 0.16666666666666666,
+      "n_documentos": 5,
+      "propagacion": {
+       "detectada": 0,
+       "falsa_alerta": 5,
+       "enmascarada": 0,
+       "omitida": 0,
+       "pendiente": 0,
+       "sensibilidad": null,
+       "precision": 0.0,
+       "kappa": 0.0,
+       "reproduccion": false
+      }
+     },
+     "optico_degradado": {
+      "f1_critico": 0.379390293892073,
+      "f1_minimo": 0.20689655172413793,
+      "n_documentos": 15,
+      "propagacion": {
+       "detectada": 4,
+       "falsa_alerta": 8,
+       "enmascarada": 7,
+       "omitida": 1,
+       "pendiente": 2,
+       "sensibilidad": 0.3333333333333333,
+       "precision": 0.3333333333333333,
+       "kappa": 0.261261261261261,
+       "reproduccion": false
+      }
+     }
+    },
+    "f1_ponderado": 0.6214443711563425,
+    "reconstruccion": {
+     "emitidos": 536,
+     "reconstruidos": 39,
+     "tasa": 0.07276119402985075
+    },
+    "carreras_emitidas": 67
+   }
+  ],
+  "n_comunes": 30,
+  "n_gemelos": 0,
+  "por_estrato_n": {
+   "optico_degradado": 15,
+   "optico_legible": 5,
+   "digital": 10
+  },
+  "con_calidad_validada": 30,
+  "reclasificados": 11,
+  "umbrales": {
+   "institucion": {
+    "umbral": 0.9,
+    "ajustado": false,
+    "f1_anotadores": null
+   },
+   "carrera": {
+    "umbral": 0.9,
+    "ajustado": false,
+    "f1_anotadores": null
+   },
+   "titulo": {
+    "umbral": 0.9,
+    "ajustado": false,
+    "f1_anotadores": null
+   },
+   "nivel": {
+    "umbral": 0.9,
+    "ajustado": false,
+    "f1_anotadores": null
+   },
+   "modalidad": {
+    "umbral": 0.9,
+    "ajustado": false,
+    "f1_anotadores": null
+   }
+  },
+  "superioridad": {
+   "E2:gpt-oss-120b": {
+    "institucion": {
+     "completo": {
+      "p": 3.481659405224491e-13,
+      "b": 47,
+      "c": 1,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 1.9845458609779598e-11,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 7.62939453125e-05,
+      "b": 18,
+      "c": 1,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 0.0017547607421875,
+      "significativo": true
+     }
+    },
+    "carrera": {
+     "completo": {
+      "p": 5.421010862427522e-20,
+      "b": 65,
+      "c": 0,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 4.0115480381963664e-18,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 1.862645149230957e-09,
+      "b": 30,
+      "c": 0,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 8.195638656616211e-08,
+      "significativo": true
+     }
+    },
+    "titulo": {
+     "completo": {
+      "p": 0.00012111663818359375,
+      "b": 20,
+      "c": 2,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 0.0025434494018554688,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 0.021484375,
+      "b": 9,
+      "c": 1,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 0.193359375,
+      "significativo": false
+     }
+    },
+    "nivel": {
+     "completo": {
+      "p": 0.210113525390625,
+      "b": 11,
+      "c": 5,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 0.625,
+      "significativo": false
+     },
+     "optico_degradado": {
+      "p": 0.125,
+      "b": 4,
+      "c": 0,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 0.625,
+      "significativo": false
+     }
+    },
+    "modalidad": {
+     "completo": {
+      "p": 3.1762786845135338e-15,
+      "b": 58,
+      "c": 2,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 2.0516921495072893e-13,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 1.076841726899147e-09,
+      "b": 35,
+      "c": 1,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 4.8457877710461617e-08,
+      "significativo": true
+     }
+    },
+    "_criterio": false,
+    "_decide": false
+   },
+   "E3:gpt-oss-120b": {
+    "institucion": {
+     "completo": {
+      "p": 1.4551915228366852e-10,
+      "b": 38,
+      "c": 1,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 7.275957614183426e-09,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 0.000518798828125,
+      "b": 15,
+      "c": 1,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 0.008819580078125,
+      "significativo": true
+     }
+    },
+    "carrera": {
+     "completo": {
+      "p": 8.881784197001252e-16,
+      "b": 51,
+      "c": 0,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 6.039613253960852e-14,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 1.4901161193847656e-08,
+      "b": 27,
+      "c": 0,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 5.662441253662109e-07,
+      "significativo": true
+     }
+    },
+    "titulo": {
+     "completo": {
+      "p": 0.00048828125,
+      "b": 20,
+      "c": 3,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 0.0087890625,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 0.03515625,
+      "b": 12,
+      "c": 3,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 0.24609375,
+      "significativo": false
+     }
+    },
+    "nivel": {
+     "completo": {
+      "p": 0.02660369873046875,
+      "b": 16,
+      "c": 5,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 0.21282958984375,
+      "significativo": false
+     },
+     "optico_degradado": {
+      "p": 0.125,
+      "b": 4,
+      "c": 0,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 0.625,
+      "significativo": false
+     }
+    },
+    "modalidad": {
+     "completo": {
+      "p": 2.1532287064474076e-10,
+      "b": 41,
+      "c": 2,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 1.046562880802071e-08,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 7.450580596923828e-09,
+      "b": 28,
+      "c": 0,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 2.980232238769531e-07,
+      "significativo": true
+     }
+    },
+    "_criterio": false,
+    "_decide": true
+   },
+   "E2:qwen3-32b": {
+    "institucion": {
+     "completo": {
+      "p": 8.049116928532385e-16,
+      "b": 56,
+      "c": 1,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 5.5538906806873456e-14,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 4.00543212890625e-05,
+      "b": 19,
+      "c": 1,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 0.0010013580322265625,
+      "significativo": true
+     }
+    },
+    "carrera": {
+     "completo": {
+      "p": 1.6940658945086007e-21,
+      "b": 70,
+      "c": 0,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 1.2874900798265365e-19,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 2.3283064365386963e-10,
+      "b": 33,
+      "c": 0,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 1.0943040251731873e-08,
+      "significativo": true
+     }
+    },
+    "titulo": {
+     "completo": {
+      "p": 2.0474233419776056e-11,
+      "b": 51,
+      "c": 4,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 1.0646601378283549e-09,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 0.0002771615982055664,
+      "b": 21,
+      "c": 3,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 0.005266070365905762,
+      "significativo": true
+     }
+    },
+    "nivel": {
+     "completo": {
+      "p": 4.543102530270037e-17,
+      "b": 78,
+      "c": 6,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 3.180171771189026e-15,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 5.684341886080802e-14,
+      "b": 45,
+      "c": 0,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 3.467448550509289e-12,
+      "significativo": true
+     }
+    },
+    "modalidad": {
+     "completo": {
+      "p": 1.0271364278048329e-11,
+      "b": 63,
+      "c": 8,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 5.546536710146098e-10,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 1.0479197953827679e-08,
+      "b": 38,
+      "c": 3,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 4.086887201992795e-07,
+      "significativo": true
+     }
+    },
+    "_criterio": true,
+    "_decide": false
+   },
+   "E3:qwen3-32b": {
+    "institucion": {
+     "completo": {
+      "p": 3.1086244689504383e-15,
+      "b": 54,
+      "c": 1,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 2.0516921495072893e-13,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 7.62939453125e-05,
+      "b": 18,
+      "c": 1,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 0.0017547607421875,
+      "significativo": true
+     }
+    },
+    "carrera": {
+     "completo": {
+      "p": 3.3881317890172014e-21,
+      "b": 69,
+      "c": 0,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 2.541098841762901e-19,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 9.313225746154785e-10,
+      "b": 31,
+      "c": 0,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 4.284083843231201e-08,
+      "significativo": true
+     }
+    },
+    "titulo": {
+     "completo": {
+      "p": 2.1358426138817777e-10,
+      "b": 50,
+      "c": 5,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 1.046562880802071e-08,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 0.0008554458618164062,
+      "b": 19,
+      "c": 3,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 0.0136871337890625,
+      "significativo": true
+     }
+    },
+    "nivel": {
+     "completo": {
+      "p": 9.995152261577009e-16,
+      "b": 73,
+      "c": 6,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 6.696752015256596e-14,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 9.094947017729282e-13,
+      "b": 41,
+      "c": 0,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 5.093170329928398e-11,
+      "significativo": true
+     }
+    },
+    "modalidad": {
+     "completo": {
+      "p": 4.802196531399105e-09,
+      "b": 61,
+      "c": 12,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 1.968900577873633e-07,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 3.353161446284503e-07,
+      "b": 35,
+      "c": 4,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 1.0059484338853508e-05,
+      "significativo": true
+     }
+    },
+    "_criterio": true,
+    "_decide": true
+   },
+   "E2:deepseek-v3-2": {
+    "institucion": {
+     "completo": {
+      "p": 4.675621868843738e-19,
+      "b": 67,
+      "c": 1,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 3.366447745567491e-17,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 2.9802322387695312e-08,
+      "b": 30,
+      "c": 1,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 1.0728836059570312e-06,
+      "significativo": true
+     }
+    },
+    "carrera": {
+     "completo": {
+      "p": 6.617444900424222e-24,
+      "b": 78,
+      "c": 0,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 5.293955920339377e-22,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 9.094947017729282e-13,
+      "b": 41,
+      "c": 0,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 5.093170329928398e-11,
+      "significativo": true
+     }
+    },
+    "titulo": {
+     "completo": {
+      "p": 1.1134248091657778e-18,
+      "b": 70,
+      "c": 2,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 7.905316145077022e-17,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 2.841261448338628e-09,
+      "b": 37,
+      "c": 2,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 1.1933298083022237e-07,
+      "significativo": true
+     }
+    },
+    "nivel": {
+     "completo": {
+      "p": 6.617444900424222e-24,
+      "b": 78,
+      "c": 0,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 5.293955920339377e-22,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 7.105427357601002e-15,
+      "b": 48,
+      "c": 0,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 4.476419235288631e-13,
+      "significativo": true
+     }
+    },
+    "modalidad": {
+     "completo": {
+      "p": 1.2027867851011065e-19,
+      "b": 69,
+      "c": 1,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 8.780343531238077e-18,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 1.1368683772161603e-13,
+      "b": 44,
+      "c": 0,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 6.59383658785373e-12,
+      "significativo": true
+     }
+    },
+    "_criterio": true,
+    "_decide": false
+   },
+   "E3:deepseek-v3-2": {
+    "institucion": {
+     "completo": {
+      "p": 5.647540092468262e-06,
+      "b": 25,
+      "c": 2,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 0.0001468360424041748,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 0.2890625,
+      "b": 6,
+      "c": 2,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 0.625,
+      "significativo": false
+     }
+    },
+    "carrera": {
+     "completo": {
+      "p": 5.774199962615967e-08,
+      "b": 29,
+      "c": 1,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 1.9632279872894287e-06,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 0.01171875,
+      "b": 10,
+      "c": 1,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 0.12890625,
+      "significativo": false
+     }
+    },
+    "titulo": {
+     "completo": {
+      "p": 2.1606683731079102e-07,
+      "b": 27,
+      "c": 1,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 7.1302056312561035e-06,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 0.01171875,
+      "b": 10,
+      "c": 1,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 0.12890625,
+      "significativo": false
+     }
+    },
+    "nivel": {
+     "completo": {
+      "p": 2.9802322387695312e-08,
+      "b": 26,
+      "c": 0,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 1.0728836059570312e-06,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 0.001953125,
+      "b": 10,
+      "c": 0,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 0.02734375,
+      "significativo": true
+     }
+    },
+    "modalidad": {
+     "completo": {
+      "p": 9.5367431640625e-07,
+      "b": 21,
+      "c": 0,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 2.765655517578125e-05,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 0.00390625,
+      "b": 9,
+      "c": 0,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 0.05078125,
+      "significativo": false
+     }
+    },
+    "_criterio": false,
+    "_decide": true
+   },
+   "E2:nova-2-lite": {
+    "institucion": {
+     "completo": {
+      "p": 3.1086244689504383e-15,
+      "b": 54,
+      "c": 1,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 2.0516921495072893e-13,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 0.00014495849609375,
+      "b": 17,
+      "c": 1,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 0.002899169921875,
+      "significativo": true
+     }
+    },
+    "carrera": {
+     "completo": {
+      "p": 4.235164736271502e-22,
+      "b": 72,
+      "c": 0,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 3.3034284942917713e-20,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 1.1641532182693481e-10,
+      "b": 34,
+      "c": 0,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 5.9371814131736755e-09,
+      "significativo": true
+     }
+    },
+    "titulo": {
+     "completo": {
+      "p": 1.042677055806962e-11,
+      "b": 49,
+      "c": 3,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 5.546536710146098e-10,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 0.0008554458618164062,
+      "b": 19,
+      "c": 3,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 0.0136871337890625,
+      "significativo": true
+     }
+    },
+    "nivel": {
+     "completo": {
+      "p": 8.470329472543003e-22,
+      "b": 71,
+      "c": 0,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 6.522153693858113e-20,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 5.684341886080802e-14,
+      "b": 45,
+      "c": 0,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 3.467448550509289e-12,
+      "significativo": true
+     }
+    },
+    "modalidad": {
+     "completo": {
+      "p": 7.651062942926057e-14,
+      "b": 63,
+      "c": 5,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 4.5141271363263735e-12,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 1.946500560734421e-08,
+      "b": 37,
+      "c": 3,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 7.202052074717358e-07,
+      "significativo": true
+     }
+    },
+    "_criterio": true,
+    "_decide": false
+   },
+   "E3:nova-2-lite": {
+    "institucion": {
+     "completo": {
+      "p": 2.0954757928848267e-09,
+      "b": 34,
+      "c": 1,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 9.010545909404755e-08,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 0.0390625,
+      "b": 8,
+      "c": 1,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 0.24609375,
+      "significativo": false
+     }
+    },
+    "carrera": {
+     "completo": {
+      "p": 1.4210854715202004e-14,
+      "b": 47,
+      "c": 0,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 8.810729923425242e-13,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 9.5367431640625e-07,
+      "b": 21,
+      "c": 0,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 2.765655517578125e-05,
+      "significativo": true
+     }
+    },
+    "titulo": {
+     "completo": {
+      "p": 4.649162292480469e-06,
+      "b": 28,
+      "c": 3,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 0.00012552738189697266,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 0.14599609375,
+      "b": 9,
+      "c": 3,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 0.625,
+      "significativo": false
+     }
+    },
+    "nivel": {
+     "completo": {
+      "p": 2.4995097192004323e-07,
+      "b": 38,
+      "c": 5,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 7.74848012952134e-06,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 2.384185791015625e-07,
+      "b": 23,
+      "c": 0,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 7.62939453125e-06,
+      "significativo": true
+     }
+    },
+    "modalidad": {
+     "completo": {
+      "p": 4.9233436584472656e-05,
+      "b": 24,
+      "c": 3,
+      "favorable": true,
+      "n": 104,
+      "p_holm": 0.0011816024780273438,
+      "significativo": true
+     },
+     "optico_degradado": {
+      "p": 0.00634765625,
+      "b": 11,
+      "c": 1,
+      "favorable": true,
+      "n": 59,
+      "p_holm": 0.076171875,
+      "significativo": false
+     }
+    },
+    "_criterio": false,
+    "_decide": true
+   }
+  },
+  "mejor": "E3:qwen3-32b",
+  "pesos": {
+   "digital": 3607.8,
+   "optico_legible": 1785.6,
+   "optico_degradado": 1714.9
+  },
+  "huella_patron": "500e72c418399d20"
+ }
+}

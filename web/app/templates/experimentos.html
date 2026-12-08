@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}Experimentos{% endblock %}
+{% block contenido %}
+<h2>Experimentos</h2>
+<p>Las corridas se lanzan desde el <a href="/laboratorio">Laboratorio</a>.</p>
+<table class="striped"><thead><tr><th>Fecha</th><th>Nombre</th><th>Conjunto</th><th>Instrucción</th><th>Configuraciones</th><th>Progreso</th><th></th></tr></thead><tbody>
+{% for e in exps %}<tr><td>{{ e.creado[:16] }}</td><td>{{ e.nombre }}</td><td>{{ e.conjunto }}{% if e.conjunto == 'prueba' %} 🔒{% endif %}</td><td>{{ 'v' ~ e.instruccion if e.instruccion else '—' }}</td><td>{{ e.configs|length }}</td>
+<td><progress value="{{ e.hechos }}" max="{{ e.total }}"></progress> {{ e.hechos }}/{{ e.total }}</td><td><a href="/experimentos/{{ e.id }}">Ver</a></td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

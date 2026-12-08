@@ -1,0 +1,29 @@
+{
+  "codigo_resolucion": "RPC-SO-37-No.590-2022",
+  "fecha": "2022-09-21",
+  "carreras": [
+    {
+      "articulo": "Artículo 1",
+      "tipo_tramite": "creacion",
+      "institucion": "Universidad San Gregorio de Portoviejo",
+      "carrera": "grado",
+      "titulo": "Licenciado/a en Sede Matriz",
+      "nivel": "Tercer Nivel",
+      "tipo_formacion": null,
+      "campo_amplio": null,
+      "campo_especifico": null,
+      "campo_detallado": null,
+      "modalidad": null,
+      "lugar": null,
+      "codigo_carrera": "650212B01",
+      "itinerarios": null,
+      "tabla_resumen": null
+    }
+  ],
+  "_meta": {
+    "enfoque": "E1",
+    "documento": "ces_resoluciones_0071_08",
+    "latencia_s": 0.0007,
+    "costo_usd": 0.0
+  }
+}

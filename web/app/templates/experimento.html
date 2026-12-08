@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block titulo %}{{ exp.nombre }}{% endblock %}
+{% macro num(v, f='%.3f') %}{{ f|format(v) if v is not none else '—' }}{% endmacro %}
+{% macro pct(v) %}{{ '%.1f %%'|format(v * 100) if v is not none else '—' }}{% endmacro %}
+{% block contenido %}
+<hgroup><h2>{{ exp.nombre }}</h2>
+<p>{{ exp.creado[:16] }} · conjunto {{ exp.conjunto }}{% if exp.conjunto == 'prueba' %} 🔒 protocolo <code>{{ exp.protocolo }}</code>{% endif %}{% if exp.instruccion %} · <a href="/laboratorio/instrucciones/{{ exp.instruccion }}">instrucción v{{ exp.instruccion }}</a>{% endif %} · código <code>{{ exp.version_codigo }}</code> · {{ hechos }}/{{ exp.total }} ejecuciones · <a href="/experimentos/{{ exp.id }}/resultados.csv">CSV</a></p></hgroup>
+
+{% if congelado %}
+<article class="congelado">🔒 <strong>Resultados congelados</strong> el {{ congelado.creado[:16] }} UTC por {{ congelado.usuario }} con 2.000 réplicas · huella del patrón <code>{{ huella_patron }}</code> · código <code>{{ congelado.version_codigo }}</code>. Estas son las cifras que se reportan; no cambian aunque cambie el código o el patrón.</article>
+{% elif hechos < exp.total %}
+<progress value="{{ hechos }}" max="{{ exp.total }}"></progress><p><small>En curso. Recarga la página para ver el avance.</small></p>
+{% elif 'admin' in usuario.grupos and n_comunes %}
+<form method="post" action="/experimentos/{{ exp.id }}/congelar"><button class="outline" onclick="return confirm('Se calcularán las cifras definitivas (2.000 réplicas) y quedarán fijas. ¿Continuar?')">Congelar resultados para el informe</button></form>
+{% endif %}
+
+<details><summary><small>¿Cómo leer esta página?</small></summary><small>
+<strong>F1</strong>: equilibrio entre acertar los datos que existen y no emitir datos equivocados (1 = perfecto). <strong>Alucinación</strong>: proporción de valores emitidos que no constan en el documento, sea porque el patrón no tiene ese dato o porque el valor no aparece en el texto (definición de la sección 1.3). <strong>IC 95 %</strong>: rango plausible de la F1 si se repitiera la muestra (remuestreo de documentos por estrato). <strong>McNemar + Holm</strong>: si la diferencia con las reglas (E1) en cada campo es real y no azar, corrigiendo por hacer muchas comparaciones. <strong>Sensibilidad / precisión de alertas</strong>: cuántas inconsistencias reales detecta la verificación y cuántas de sus alertas son reales.</small></details>
+
+{% if n_comunes %}
+<p><small>Base pareada: {{ n_comunes }} documentos con patrón procesados por todas las configuraciones ({% for e, n in por_estrato_n.items() %}{{ e }} {{ n }}{{ ', ' if not loop.last }}{% endfor %}){% if n_gemelos %}; además {{ n_gemelos }} gemelos de control, analizados aparte{% endif %}. Estrato según la calidad validada por los anotadores en {{ con_calidad_validada|default(0) }} documentos ({{ reclasificados|default(0) }} reclasificados respecto del sorteo); el resto, según la regla provisional.</small></p>
+
+<h4>1. Suficiencia — cada campo crítico: F1 ≥ umbral y alucinación ≤ 2 %</h4>
+<table class="striped compacta"><thead><tr><th>Configuración</th>
+{% for c in CAMPOS_CRITICOS %}<th>{{ c }}<br><small>umbral {{ num(umbrales[c].umbral, '%.2f') }}{% if umbrales[c].ajustado %}*{% endif %}</small></th>{% endfor %}<th>F1 media<br><small>sin ponderar · ponderada</small></th><th>Cumple</th></tr></thead><tbody>
+{% for f in filas if f.por_campo %}<tr><td><a href="/experimentos/{{ exp.id }}/errores?config={{ f.config|urlencode }}" title="Análisis de errores">{{ describir(f.config) }}</a>{% if f.config == mejor %} <small class="ok">★ mejor E3</small>{% endif %}</td>
+{% for c in CAMPOS_CRITICOS %}{% set x = f.por_campo[c] %}<td class="{{ 'ok' if x.cumple else 'no' }}">F1 {{ num(x.f1) }}{% if f.ic and f.ic[c] and f.ic[c][0] is not none %}<br><small>[{{ num(f.ic[c][0], '%.2f') }}–{{ num(f.ic[c][1], '%.2f') }}]</small>{% endif %}<br><small>aluc. {{ pct(x.alucinacion) }}</small></td>{% endfor %}
+<td>{{ num(f.f1_critico) }}{% if f.ic and f.ic._media and f.ic._media[0] is not none %} <small>[{{ num(f.ic._media[0], '%.2f') }}–{{ num(f.ic._media[1], '%.2f') }}]</small>{% endif %} · {{ num(f.f1_ponderado) }}</td><td>{{ '✓ sí' if f.suficiencia else '✗ no' }}</td></tr>{% endfor %}
+</tbody></table>
+<small>Ponderada: cada estrato pesa según sus artículos en el marco de {% for e, w in pesos.items() %}{{ e }} {{ '%.0f'|format(w) }}{{ ', ' if not loop.last }}{% endfor %} (resoluciones del marco × carreras medias por resolución en la muestra).</small><br>
+<small>* Umbral ajustado al acuerdo entre anotadores del campo (F1 entre anotadores &lt; 0,90), como prevé la sección 1.4.</small>
+
+<h4>2. Superioridad frente a E1 — McNemar por campo y subconjunto, Holm sobre todas las comparaciones</h4>
+{% if superioridad %}
+<table class="striped compacta"><thead><tr><th>Configuración</th>{% for c in CAMPOS_CRITICOS %}<th>{{ c }}</th>{% endfor %}<th>Cumple</th></tr></thead><tbody>
+{% for config, campos in superioridad.items() %}<tr><td>{{ describir(config) }}</td>
+{% for c in CAMPOS_CRITICOS %}<td>{% for sub in ('completo', 'optico_degradado') %}{% set r = campos.get(c, {}).get(sub) %}{% if r %}<small class="{{ 'ok' if r.significativo else '' }}">{{ 'todo' if sub == 'completo' else 'degr.' }}: p={{ num(r.p_holm, '%.3f') }} {{ '✓' if r.significativo else '' }}</small><br>{% endif %}{% endfor %}</td>{% endfor %}
+<td>{% if campos._decide %}{{ '✓ sí' if campos._criterio else '✗ no' }}{% else %}<small>contraste</small>{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+<small>p ajustado por Holm. ✓ = diferencia significativa a favor del modelo. Decide la hipótesis solo E3 (salida guiada por esquema); E2 se informa como contraste. ★ Mejor E3: mayor F1 crítica mínima (regla fijada antes de congelar). Las carreras de una misma resolución no son independientes: los p-valores se acompañan del IC por documento de la sección 1.</small>
+{% else %}<p><small>Requiere E1 en el mismo experimento.</small></p>{% endif %}
+
+<h4>3. Reproducción de la verificación y propagación del error</h4>
+<table class="striped compacta"><thead><tr><th>Configuración</th><th>Detectadas</th><th>Falsas alertas</th><th>Enmascaradas</th><th>Omitidas</th><th>Sin catálogo</th><th>Sensibilidad</th><th>Precisión</th><th>κ</th><th>Cumple</th><th>Reconstrucción</th></tr></thead><tbody>
+{% for f in filas if f.propagacion %}{% set pr = f.propagacion %}<tr><td>{{ describir(f.config) }}</td><td>{{ pr.detectada }}</td><td>{{ pr.falsa_alerta }}</td><td>{{ pr.enmascarada }}</td><td>{{ pr.omitida }}</td><td>{{ pr.pendiente }}</td>
+<td>{{ num(pr.sensibilidad, '%.2f') }}</td><td>{{ num(pr.precision, '%.2f') }}</td><td>{{ num(pr.kappa, '%.2f') }}</td><td>{{ '✓' if pr.reproduccion else '✗' }}</td>
+<td>{% if f.reconstruccion and f.reconstruccion.tasa is not none %}{{ pct(f.reconstruccion.tasa) }} <small>({{ f.reconstruccion.reconstruidos }}/{{ f.reconstruccion.emitidos }})</small>{% else %}—{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+<small>Enmascarada: el valor extraído oculta una inconsistencia real del documento. Omitida: el enfoque dejó vacío un campo que la regla compara. Sin catálogo: R2 en resoluciones posteriores al 21-05-2021. Reconstrucción: valores «corregidos» respecto del texto (a 1–2 caracteres del patrón y ausentes del texto).</small>
+
+<h4>Por estrato de calidad del texto</h4>
+<table class="striped compacta"><thead><tr><th>Configuración</th>{% for e in ('digital', 'optico_legible', 'optico_degradado') %}<th>{{ e }}<br><small>F1 media · mínima · sens. alertas</small></th>{% endfor %}{% if n_gemelos %}<th>Control: digital → degradado sintético</th>{% endif %}</tr></thead><tbody>
+{% for f in filas if f.por_estrato is defined %}<tr><td>{{ describir(f.config) }}</td>
+{% for e in ('digital', 'optico_legible', 'optico_degradado') %}{% set x = f.por_estrato.get(e) %}<td>{% if x %}{{ num(x.f1_critico) }} · {{ num(x.f1_minimo) }} · {{ num(x.propagacion.sensibilidad, '%.2f') }}<br><small>n={{ x.n_documentos }}</small>{% else %}—{% endif %}</td>{% endfor %}
+{% if n_gemelos %}<td>{% if f.control %}{{ num(f.control.f1_digital) }} → {{ num(f.control.f1_degradado) }} <small>({{ '%+.3f'|format(f.control.diferencia) if f.control.diferencia is not none else '—' }}{% if f.control.ic and f.control.ic[0] is not none %} [{{ '%+.2f'|format(f.control.ic[0]) }}; {{ '%+.2f'|format(f.control.ic[1]) }}]{% endif %}; n={{ f.control.n }})</small>{% endif %}</td>{% endif %}</tr>{% endfor %}
+</tbody></table>
+{% else %}<article>Aún no hay documentos con patrón adjudicado en común con este experimento: solo se muestran métricas operativas.</article>{% endif %}
+
+<h4>Operación y cumplimiento del esquema</h4>
+<p><small>«Cumplen el esquema»: la salida original valida contra el JSON Schema tras completar con nulo los campos omitidos. «Cortadas»: la respuesta llegó al límite de tokens. Costo con precios de lista on-demand ({{ fuente_precios }}).</small></p>
+<table class="striped compacta"><thead><tr><th>Configuración</th><th>Hechos</th><th>Errores</th><th>Cortadas</th><th>Cumplen el esquema</th><th>Violaciones</th><th>Latencia (s)</th><th>Tokens entrada</th><th>Tokens salida</th><th>USD/doc.</th><th>USD total</th></tr></thead><tbody>
+{% for f in filas %}<tr><td>{{ describir(f.config) }}</td><td>{{ f.hechos }}</td><td>{{ f.errores }}</td><td>{{ f.truncadas }}</td>
+<td class="{{ 'ok' if f.hechos and f.validos == f.hechos }}">{{ f.validos }}/{{ f.hechos }}</td>
+<td><small>{% for t, n in f.violaciones.items() %}{{ t }}: {{ n }}{{ '; ' if not loop.last }}{% endfor %}</small></td>
+<td>{{ num(f.latencia, '%.2f') }}</td><td>{{ num(f.tokens_in, '%.0f') }}</td><td>{{ num(f.tokens_out, '%.0f') }}</td>
+<td>{{ num(f.costo_doc, '%.5f') }}</td><td>{{ num(f.costo_total, '%.4f') }}</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

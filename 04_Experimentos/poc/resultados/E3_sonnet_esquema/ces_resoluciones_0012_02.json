@@ -1,0 +1,45 @@
+{
+  "codigo_resolucion": "RPC-SO-02-No.030-2020",
+  "fecha": "2020-01-15",
+  "carreras": [
+    {
+      "articulo": "Artículo 1",
+      "tipo_tramite": "creacion",
+      "institucion": "Universidad Tecnológica Indoamérica",
+      "carrera": "Enfermería",
+      "titulo": null,
+      "nivel": "tercer nivel de grado",
+      "tipo_formacion": null,
+      "campo_amplio": null,
+      "campo_especifico": null,
+      "campo_detallado": null,
+      "modalidad": null,
+      "lugar": "Sede Matriz",
+      "codigo_carrera": null,
+      "itinerarios": null,
+      "tabla_resumen": {
+        "institucion": "Universidad Tecnológica Indoamérica",
+        "carrera": "Enfermería",
+        "titulo": null,
+        "nivel": null,
+        "modalidad": null,
+        "lugar": "Sede Matriz"
+      }
+    }
+  ],
+  "_meta": {
+    "enfoque": "E3",
+    "documento": "ces_resoluciones_0012_02",
+    "proveedor": "claude",
+    "modelo": "sonnet",
+    "caracteres_entrada": 7764,
+    "fecha_ejecucion": "2026-10-24T01:53:44+00:00",
+    "error": null,
+    "latencia_s": 3.76,
+    "latencia_api_ms": 2497,
+    "modelo_exacto": "claude-sonnet-5-5",
+    "tokens_entrada": 6280,
+    "tokens_salida": 368,
+    "costo_lista_usd": 0.0214289
+  }
+}

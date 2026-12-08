@@ -1,0 +1,78 @@
+{
+ "codigo_resolucion": "RPC-SO-Ol-No.005-2017",
+ "fecha": "2017-01-11",
+ "carreras": [
+  {
+   "articulo": "Artículo 1",
+   "tipo_tramite": "rediseno",
+   "institucion": "Universidad Técnica de Manabí",
+   "carrera": "Psicología",
+   "titulo": "Licenciado/a en Psicología",
+   "nivel": "Tercer Nivel",
+   "tipo_formacion": "Licenciaturas",
+   "campo_amplio": "Ciencias Sociales. Periodismo, Información y Derecho",
+   "campo_especifico": "Ciencias | Sociales | y | del Comportamiento",
+   "campo_detallado": "Psicología",
+   "modalidad": "Presencial",
+   "lugar": "Sede Matriz Portoviejo",
+   "codigo_carrera": "650313AOl- | Psicología | Técnica de | Presencial | Matriz | Nivel | NO.OOS-Z017 | Manabí | Portoviejo",
+   "itinerarios": [],
+   "tabla_resumen": {
+    "institucion": "Universidad Técnica de Manabí",
+    "carrera": "Psicología",
+    "titulo": "Licenciado/a en Psicología",
+    "nivel": "Tercer Nivel",
+    "modalidad": "Presencial",
+    "lugar": "Sede Matriz Portoviejo"
+   }
+  },
+  {
+   "articulo": "Artículo 2",
+   "tipo_tramite": "rediseno",
+   "institucion": "Universidad Técnica de Manabí",
+   "carrera": "Mecánica",
+   "titulo": "Ingeniero/a Mecánico/a",
+   "nivel": "Tercer Nivel",
+   "tipo_formacion": "Ingenierías, Arquitectura | y Ciencias Básicas",
+   "campo_amplio": "Ingeniería, Industria y Construcción",
+   "campo_especifico": "Ingeniería y Profesiones afines",
+   "campo_detallado": "Mecánica y Metalistería",
+   "modalidad": "Presencial",
+   "lugar": "Sede Matriz Portoviejo",
+   "codigo_carrera": "6507 15AOl- | Mecánica | Técnica de | Presencial | Matriz | Nivel | NO.OOS-2017 | Manabl | Portoviejo",
+   "itinerarios": [],
+   "tabla_resyumen": {
+    "institucion": "Universidad Técnica de Manabí",
+    "carrera": "Mecánica",
+    "titulo": "Ingeniero/a Mecánico/a",
+    "nivel": "Tercer Nivel",
+    "modalidad": "Presencial",
+    "lugar": "Sede Matriz Portoviejo"
+   }
+  },
+  {
+   "articulo": "Artículo 3",
+   "tipo_tramite": "rediseno",
+   "institucion": "Universidad Técnica de Manabí",
+   "carrera": "Trabajo Social",
+   "titulo": "Licenciado/a en Trabajo Social",
+   "nivel": "Tercer Nivel",
+   "tipo_formacion": "Licenciaturas",
+   "campo_amplio": "Ciencias Sociales, Periodismo, Información y Derecho",
+   "campo_especifico": "Ciencias | Sociales | y | del Comportamiento",
+   "campo_detallado": "Estudios Sociales y Culturales",
+   "modalidad": "Presencial",
+   "lugar": "Sede Matriz Portoviejo",
+   "codigo_carrera": "650314001 · | Técnica de | Trabajo | Presencial | Matriz | Nivel | NO.DOS· 20 17 | Manabí | Social | Portoviejo",
+   "itinerarios": [],
+   "tabla_resumen": {
+    "institucion": "Universidad Técnica de Manabí",
+    "carrera": "Trabajo Social",
+    "titulo": "Licenciado/a en Trabajo Social",
+    "nivel": "Tercer Nivel",
+    "modalidad": "Presencial",
+    "lugar": "Sede Matriz Portoviejo"
+   }
+  }
+ ]
+}

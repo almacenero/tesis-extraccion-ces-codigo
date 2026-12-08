@@ -1,0 +1,45 @@
+{
+  "codigo_resolucion": "RPC-SO-34-No. 443 -2O 15",
+  "fecha": "2015-09-23",
+  "carreras": [
+    {
+      "articulo": "Artículo 1",
+      "tipo_tramite": "rediseno",
+      "institucion": "Universidad Estatal Amazónica",
+      "carrera": "lngeniería Ambiental",
+      "titulo": "Ingeniero/a Ambiental",
+      "nivel": "Tercer Nivel",
+      "tipo_formacion": "Ingenierlas, Arquitectura y Ciencias Básicas.",
+      "campo_amplio": "Ingeniería, Industria y Construcción.",
+      "campo_especifico": "lngenierla y profesiones afines.",
+      "campo_detallado": "Tecnologla de Protección del Medio Ambiente.",
+      "modalidad": "Presencial.",
+      "lugar": "Puyo, Sede Matriz.",
+      "codigo_carrera": "1058650712401",
+      "itinerarios": null,
+      "tabla_resumen": {
+        "institucion": "Universidad lngeniería Estatal Amazónica",
+        "carrera": "lngeniería Ambiental",
+        "titulo": "lngeniero/a Ambiental",
+        "nivel": "Tercer Nivel",
+        "modalidad": "Presencial",
+        "lugar": "Puyo"
+      }
+    }
+  ],
+  "_meta": {
+    "enfoque": "E2",
+    "documento": "ces_resoluciones_0090_08",
+    "proveedor": "claude",
+    "modelo": "sonnet",
+    "caracteres_entrada": 8789,
+    "fecha_ejecucion": "2026-10-24T01:52:48+00:00",
+    "error": null,
+    "latencia_s": 4.1,
+    "latencia_api_ms": 2925,
+    "modelo_exacto": "claude-sonnet-5-5",
+    "tokens_entrada": 6460,
+    "tokens_salida": 420,
+    "costo_lista_usd": 0.0241119
+  }
+}

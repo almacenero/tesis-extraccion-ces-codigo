@@ -1,0 +1,29 @@
+{
+  "codigo_resolucion": "RPC-SO-16-No.187-2015",
+  "fecha": "2015-05-27",
+  "carreras": [
+    {
+      "articulo": "Artículo 1",
+      "tipo_tramite": "creacion",
+      "institucion": null,
+      "carrera": null,
+      "titulo": null,
+      "nivel": null,
+      "tipo_formacion": null,
+      "campo_amplio": null,
+      "campo_especifico": null,
+      "campo_detallado": null,
+      "modalidad": null,
+      "lugar": null,
+      "codigo_carrera": null,
+      "itinerarios": null,
+      "tabla_resumen": null
+    }
+  ],
+  "_meta": {
+    "enfoque": "E1",
+    "documento": "ces_resoluciones_0152_01",
+    "latencia_s": 0.0007,
+    "costo_usd": 0.0
+  }
+}
